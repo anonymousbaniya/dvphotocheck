@@ -1,17 +1,22 @@
 import React from "react";
-import type { Metadata } from "next";
 import Link from "next/link";
 import { GuideLayout } from "@/components/guides/GuideLayout";
+import { buildRouteMetadata } from "@/lib/seo/metadata";
 import { Calendar } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "How to Check DV Lottery Results (Entrant Status Check) | dvphotocheck.tech",
+export const metadata = buildRouteMetadata({
+  title: "How to Check DV Lottery Results (Entrant Status Check)",
   description:
     "Official guide on checking your Diversity Visa Lottery status on dvprogram.state.gov. Learn how to read your selection letter and recover a lost confirmation number.",
-  alternates: {
-    canonical: "https://dvphotocheck.tech/guides/check-results",
-  },
-};
+  path: "/guides/check-results",
+  type: "article",
+  keywords: [
+    "entrant status check dv lottery",
+    "how to check dv lottery results",
+    "recover dv confirmation number",
+    "dvprogram.state.gov results",
+  ],
+});
 
 const TOC = [
   { id: "when", title: "1. When Are Results Released?" },

@@ -1,17 +1,22 @@
 import React from "react";
-import type { Metadata } from "next";
 import Link from "next/link";
 import { GuideLayout } from "@/components/guides/GuideLayout";
+import { buildRouteMetadata } from "@/lib/seo/metadata";
 import { CheckCircle2, FileText, Printer } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Civil Documents & Evidence Checklist for DV Selectees | dvphotocheck.tech",
+export const metadata = buildRouteMetadata({
+  title: "Civil Documents & Evidence Checklist for DV Selectees",
   description:
     "Complete list of required civil documents for Diversity Visa winners: police certificates, birth certificates, certified translations, medical exam records, and 2x2 passport photos.",
-  alternates: {
-    canonical: "https://dvphotocheck.tech/guides/documents",
-  },
-};
+  path: "/guides/documents",
+  type: "article",
+  keywords: [
+    "dv selectee civil documents",
+    "diversity visa police certificate",
+    "dv lottery birth certificate translation",
+    "dv interview 2x2 photos",
+  ],
+});
 
 const TOC = [
   { id: "core-documents", title: "1. Core Personal Civil Documents" },

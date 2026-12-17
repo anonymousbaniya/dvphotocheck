@@ -1,0 +1,60 @@
+# DVPhotoCheck (dvphotocheck.tech) - Complete Reference & Technical Specifications
+
+Source: https://dvphotocheck.tech/
+Regulatory Basis: 22 C.F.R. § 42.33, INA § 202(b), INA § 203(c), 9 FAM 502.6, and U.S. Department of State Bureau of Consular Affairs Visa Photo Guidelines.
+Disclaimer: DVPhotoCheck is an independent, privacy-first client-side web utility. It is not affiliated with or endorsed by the U.S. Department of State or the U.S. Government. Official Diversity Visa entries are submitted exclusively and free of charge at https://dvprogram.state.gov.
+
+---
+
+## 1. Privacy & Client-Side Execution Architecture
+- **Zero Server Uploads:** All image ingestion (JPEG, PNG, WebP, Apple HEIC/HEIF via `heic2any`), rendering, biometric detection, JPEG compression, ZIP packaging, and confirmation number encryption happen strictly inside local browser memory.
+- **Computer Vision Engine:** `@mediapipe/tasks-vision` FaceLandmarker (478 3D facial landmarks) running locally via WebAssembly/WebGL.
+- **Cryptography:** Confirmation Vault (`https://dvphotocheck.tech/vault`) uses the native browser Web Crypto API (`SubtleCrypto`) with PBKDF2 (SHA-256, 100,000 iterations) and AES-GCM (256-bit key, 12-byte random IV).
+
+---
+
+## 2. Official U.S. Diversity Visa Photo Specifications
+1. **Dimensions:** Square 1:1 aspect ratio, minimum `600 x 600` pixels, maximum `1200 x 1200` pixels.
+2. **File Format:** Baseline JPEG (`.jpg` / `.jpeg`) with valid `FF D8 FF` magic bytes.
+3. **File Size:** Strictly `<= 240 KB` (`245,760 bytes`). Recommended floor `>= 15 KB` to avoid severe compression artifacts.
+4. **Color Depth:** 24-bit sRGB full color (`8 bits` per RGB channel). Black-and-white, grayscale, and sepia images are rejected.
+5. **Head Height Ratio:** `50%` to `69%` of total image height (`300 px` to `414 px` on a `600 x 600` image), measured from bottom of chin to top of hair/crown. Target sweet spot: `59.5%` (`357 px`).
+6. **Eye Level Position:** `56%` to `69%` measured from the bottom edge of the photo (`336 px` to `414 px` from bottom, or `Y = 186 px` to `264 px` from top on a `600 x 600` canvas). Target sweet spot: `62.5%` from bottom (`Y = 225 px` from top).
+7. **Horizontal Centering & Pose:** Nose centered near horizontal midpoint (`45%` to `55%` of width). Head roll, pitch, and yaw within `<= +-8 deg` (recommended roll `<= +-3.0 deg`).
+8. **Background & Lighting:** Plain white or off-white background (corner luminance target `>= 240 / 255`, RGB channel variance `<= 12`), even cheek lighting (luminance difference `<= 25%`), no cast wall shadows, textures, or objects.
+9. **Eyeglasses & Accessories:** Eyeglasses of any kind (including clear prescription glasses) have been prohibited since November 1, 2016. Uniforms are prohibited. Head coverings are allowed only for documented religious or medical reasons and must leave the full face from hairline to chin visible without shadows.
+10. **Recency & Retouching:** Photo must be taken within the last 6 months. Reusing a prior year's entry photo triggers automated disqualification. Digital face retouching and artificial cutout halos are prohibited.
+11. **Interview Print Format:** Selectees attending a consular interview bring two physical `2 x 2 inch` (`51 x 51 mm`) color prints. DVPhotoCheck exports an `1800 x 1200 px` (`4 x 6 inch` at `300 DPI`) print sheet with six `2 x 2` tiles and cut marks.
+
+---
+
+## 3. 12-Point Compliance Audit Matrix (https://dvphotocheck.tech/checker)
+- **CHK-01 File Format:** Checks JPEG magic signature (`FF D8 FF`), rejecting PNG/WebP disguises.
+- **CHK-02 File Size:** Enforces `<= 245,760 bytes` (240 KB) and warns below `15,000 bytes`.
+- **CHK-03 Image Dimensions:** Verifies `600 <= width <= 1200` and `600 <= height <= 1200`.
+- **CHK-04 Aspect Ratio:** Verifies `1:1` square tolerance (`|width/height - 1.0| < 0.005`).
+- **CHK-05 Color Space & Depth:** Samples RGB channel differences to reject monochrome/grayscale photos.
+- **CHK-06 Head Height Ratio:** Computes crown-to-chin ratio (`50.0% - 69.0%`).
+- **CHK-07 Eye Distance from Bottom:** Measures pupil midpoint from bottom edge (`56.0% - 69.0%`).
+- **CHK-08 Horizontal Centering:** Measures nose centerline against `45% - 55%` width band.
+- **CHK-09 Head Tilt & Pose:** Evaluates Roll, Pitch, and Yaw angles (`<= +-8.0 deg`, warning above `3.0 deg` roll).
+- **CHK-10 Background Plainness & Whiteness:** Samples outer background blocks for luminance `>= 240` and RGB variance `<= 12`.
+- **CHK-11 Facial Lighting Symmetry:** Compares left vs. right cheek luminance (`<= 25%` difference).
+- **CHK-12 Recency & Metadata Audit:** Inspects JPEG APP headers for EXIF `DateTimeOriginal` > 180 days or editing software tags (Adobe/Photoshop/XMP) and provides 1-click canvas metadata stripping.
+
+---
+
+## 4. Diversity Visa Eligibility & Application Summary
+- **Chargeability (`https://dvphotocheck.tech/eligibility`):** Based on birth country (nativity), not citizenship or residence. High-admission countries (>50,000 immigrants to the U.S. in the prior 5 years) are ineligible directly, unless claiming cross-chargeability through a spouse born in an eligible country (INA § 202(b)) or qualifying parental birth exceptions.
+- **Education or Work Requirement:** Either completion of a formal 12-year high school curriculum (GED/equivalency certificates do not qualify) OR 2 years of work experience within the past 5 years in a Department of Labor O*NET Job Zone 4 or 5 occupation with Specific Vocational Preparation (SVP) `>= 7.0`.
+- **Derivatives:** Must list legal spouse and all living unmarried children under age 21 on the initial entry (each needing an individual compliant photo).
+- **Timeline & Fees:** Registration typically opens October-November (`$0` official entry fee on `dvprogram.state.gov`); Entrant Status Check opens in May; interview visa fee is `$330` paid in person at the U.S. Embassy cashier; statutory visa issuance ends September 30 of the fiscal year.
+
+---
+
+## 5. Official Authoritative Links
+- Official DV Program Entry & Status Check: https://dvprogram.state.gov
+- U.S. Department of State Photo Requirements: https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/photos.html
+- U.S. Department of State Official Photo Tool: https://tsg.phototool.state.gov/photo
+- CEAC DS-260 Portal: https://ceac.state.gov/IV
+- U.S. Department of Labor O*NET: https://www.onetonline.org

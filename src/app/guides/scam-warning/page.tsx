@@ -1,16 +1,21 @@
 import React from "react";
-import type { Metadata } from "next";
 import { GuideLayout } from "@/components/guides/GuideLayout";
+import { buildRouteMetadata } from "@/lib/seo/metadata";
 import { ShieldAlert } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Diversity Visa Scam Shield & Fraud Warning | dvphotocheck.tech",
+export const metadata = buildRouteMetadata({
+  title: "Diversity Visa Scam Shield & Fraud Warning",
   description:
     "Protect yourself against Diversity Visa fraud: how to spot fake lottery notification emails, fraudulent wire payment demands, and predatory immigration brokers.",
-  alternates: {
-    canonical: "https://dvphotocheck.tech/guides/scam-warning",
-  },
-};
+  path: "/guides/scam-warning",
+  type: "article",
+  keywords: [
+    "dv lottery scam warning",
+    "fake green card lottery email",
+    "dvprogram.state.gov phishing",
+    "diversity visa fraud prevention",
+  ],
+});
 
 const TOC = [
   { id: "golden-rule", title: "1. The #1 Golden Rule of the DV Lottery" },

@@ -1,16 +1,21 @@
 import React from "react";
-import type { Metadata } from "next";
 import { GuideLayout } from "@/components/guides/GuideLayout";
+import { buildRouteMetadata } from "@/lib/seo/metadata";
 import { TrendingUp, AlertTriangle } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Visa Bulletin & DV Case Numbers Decoded | dvphotocheck.tech",
+export const metadata = buildRouteMetadata({
+  title: "Visa Bulletin & DV Case Numbers Decoded",
   description:
     "Learn how Diversity Visa Case Numbers work, regional rank cutoffs (AF, AS, EU, SA, OC), reading the monthly Visa Bulletin, and the September 30 deadline.",
-  alternates: {
-    canonical: "https://dvphotocheck.tech/guides/visa-bulletin",
-  },
-};
+  path: "/guides/visa-bulletin",
+  type: "article",
+  keywords: [
+    "dv visa bulletin decoded",
+    "diversity visa case number",
+    "dv regional cutoffs af as eu",
+    "september 30 dv deadline",
+  ],
+});
 
 const TOC = [
   { id: "case-number-anatomy", title: "1. Anatomy of a DV Case Number" },

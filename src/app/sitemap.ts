@@ -1,32 +1,31 @@
-import { MetadataRoute } from 'next';
+import { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://dvphotocheck.tech';
-  const currentDate = new Date().toISOString().split('T')[0];
+  const baseUrl = "https://dvphotocheck.tech";
+  const lastModified = new Date().toISOString().split("T")[0];
 
-  const routes = [
-    '/',
-    '/crop',
-    '/checker',
-    '/eligibility',
-    '/checklist',
-    '/vault',
-    '/guides',
-    '/guides/photo-requirements',
-    '/guides/how-to-apply',
-    '/guides/check-results',
-    '/guides/ds-260',
-    '/guides/documents',
-    '/guides/interview',
-    '/guides/visa-bulletin',
-    '/guides/scam-warning',
+  const routes: Array<{ path: string; priority: number; changeFrequency: "weekly" | "monthly" }> = [
+    { path: "/", priority: 1.0, changeFrequency: "weekly" },
+    { path: "/crop", priority: 0.9, changeFrequency: "weekly" },
+    { path: "/checker", priority: 0.9, changeFrequency: "weekly" },
+    { path: "/eligibility", priority: 0.9, changeFrequency: "weekly" },
+    { path: "/checklist", priority: 0.85, changeFrequency: "weekly" },
+    { path: "/vault", priority: 0.85, changeFrequency: "weekly" },
+    { path: "/guides", priority: 0.85, changeFrequency: "monthly" },
+    { path: "/guides/photo-requirements", priority: 0.85, changeFrequency: "monthly" },
+    { path: "/guides/how-to-apply", priority: 0.8, changeFrequency: "monthly" },
+    { path: "/guides/check-results", priority: 0.8, changeFrequency: "monthly" },
+    { path: "/guides/ds-260", priority: 0.8, changeFrequency: "monthly" },
+    { path: "/guides/documents", priority: 0.8, changeFrequency: "monthly" },
+    { path: "/guides/interview", priority: 0.8, changeFrequency: "monthly" },
+    { path: "/guides/visa-bulletin", priority: 0.8, changeFrequency: "monthly" },
+    { path: "/guides/scam-warning", priority: 0.8, changeFrequency: "monthly" },
   ];
 
   return routes.map((route) => ({
-    url: `${baseUrl}${route}`,
-    lastModified: currentDate,
-    changeFrequency: route.startsWith('/guides') ? 'monthly' : 'weekly',
-    priority: route === '/' ? 1.0 : route.startsWith('/guides') ? 0.8 : 0.9,
+    url: `${baseUrl}${route.path}`,
+    lastModified,
+    changeFrequency: route.changeFrequency,
+    priority: route.priority,
   }));
 }
-

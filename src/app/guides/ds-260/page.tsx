@@ -1,16 +1,21 @@
 import React from "react";
-import type { Metadata } from "next";
 import { GuideLayout } from "@/components/guides/GuideLayout";
+import { buildRouteMetadata } from "@/lib/seo/metadata";
 import { FileText } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "DS-260 Immigrant Visa Form Guide for DV Selectees | dvphotocheck.tech",
+export const metadata = buildRouteMetadata({
+  title: "DS-260 Immigrant Visa Form Guide for DV Selectees",
   description:
     "Step-by-step DS-260 filing guide for DV Lottery winners: CEAC portal access, Case Number priority, civil document preparation, and interview scheduling.",
-  alternates: {
-    canonical: "https://dvphotocheck.tech/guides/ds-260",
-  },
-};
+  path: "/guides/ds-260",
+  type: "article",
+  keywords: [
+    "ds-260 dv lottery guide",
+    "ceac ds-260 login",
+    "unlock ds-260 diversity visa",
+    "kcc dv selectee processing",
+  ],
+});
 
 const TOC = [
   { id: "overview", title: "1. What is Form DS-260?" },

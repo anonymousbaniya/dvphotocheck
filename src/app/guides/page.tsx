@@ -1,30 +1,52 @@
 import React from "react";
-import type { Metadata } from "next";
 import Link from "next/link";
 import { ALL_GUIDES } from "@/components/guides/GuideLayout";
+import {
+  buildRouteMetadata,
+  buildBreadcrumbJsonLd,
+  SITE_URL,
+} from "@/lib/seo/metadata";
 
-export const metadata: Metadata = {
-  title: "Official Diversity Visa Knowledge & Guides Hub | dvphotocheck.tech",
-  description:
-    "Comprehensive guides for U.S. Green Card Lottery applicants: photo specifications, how to apply, checking results, DS-260 guide, document checklist, consular interview, and scam warning.",
-  alternates: {
-    canonical: "https://dvphotocheck.tech/guides",
-  },
-};
+const HUB_DESCRIPTION =
+  "Comprehensive guides for U.S. Green Card Lottery applicants: photo specifications, how to apply, checking results, DS-260 guide, document checklist, consular interview, and scam warning.";
+
+export const metadata = buildRouteMetadata({
+  title: "Diversity Visa Applicant Guides & Official Reference Manuals",
+  description: HUB_DESCRIPTION,
+  path: "/guides",
+  keywords: [
+    "diversity visa guides",
+    "dv lottery guide",
+    "dv photo requirements",
+    "ds-260 guide",
+    "visa bulletin guide",
+  ],
+});
 
 export default function GuidesHubIndexPage() {
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    name: "U.S. Diversity Visa Comprehensive Guides Hub",
-    description: "Official guides and technical specifications for DV Lottery applicants and selectees.",
-    url: "https://dvphotocheck.tech/guides",
-    hasPart: ALL_GUIDES.map((g) => ({
-      "@type": "WebPage",
-      name: g.title,
-      description: g.desc,
-      url: `https://dvphotocheck.tech/guides/${g.slug}`,
-    })),
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": `${SITE_URL}/guides#collection`,
+        name: "U.S. Diversity Visa Comprehensive Guides Hub",
+        description:
+          "Technical specifications and step-by-step reference guides for DV Lottery applicants and selectees.",
+        url: `${SITE_URL}/guides`,
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        hasPart: ALL_GUIDES.map((g) => ({
+          "@type": "TechArticle",
+          name: g.title,
+          description: g.desc,
+          url: `${SITE_URL}/guides/${g.slug}`,
+        })),
+      },
+      buildBreadcrumbJsonLd([
+        { name: "Home", path: "/" },
+        { name: "Guides", path: "/guides" },
+      ]),
+    ],
   };
 
   return (

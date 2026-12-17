@@ -4,7 +4,7 @@ import "./globals.css";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { DV_SEO_FAQS } from "@/lib/constants/seo-faqs";
+import { SITE_NAME, SITE_URL, DEFAULT_OG_IMAGE } from "@/lib/seo/metadata";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -36,13 +36,13 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://dvphotocheck.tech"),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "DVPhotoCheck (dvphotocheck.tech) | Free DV Lottery Photo Checker & Validator",
+    default: "DVPhotoCheck (DV Photo Check) | Free DV Lottery Photo Checker & 600x600 Tool",
     template: "%s | DVPhotoCheck",
   },
   description:
-    "DVPhotoCheck (dvphotocheck.tech) is a free online DV Lottery and US Visa photo checker. Instantly validate 600x600px dimensions, head size, eye level, and background compliance.",
+    "Use DVPhotoCheck (dvphotocheck.tech) to verify and frame your U.S. Diversity Visa (DV Lottery) photo. Free 600x600 px, 240 KB JPEG, head size, eye level, and background compliance check.",
   keywords: [
     "dvphotocheck",
     "dv photo check",
@@ -57,10 +57,10 @@ export const metadata: Metadata = {
     "biometric photo validator",
   ],
   authors: [{ name: "DVPhotoCheck Engineering Team" }],
-  creator: "DVPhotoCheck",
-  publisher: "DVPhotoCheck",
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
   alternates: {
-    canonical: "https://dvphotocheck.tech/",
+    canonical: `${SITE_URL}/`,
   },
   robots: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
   manifest: "/manifest.json",
@@ -77,16 +77,16 @@ export const metadata: Metadata = {
     shortcut: "/favicon.ico",
   },
   openGraph: {
-    title: "DVPhotoCheck (dvphotocheck.tech) | Free DV Lottery Photo Checker & Validator",
+    title: "DVPhotoCheck (DV Photo Check) | Free DV Lottery Photo Checker & 600x600 Tool",
     description:
-      "DVPhotoCheck (dvphotocheck.tech) is a free online DV Lottery and US Visa photo checker. Instantly validate 600x600px dimensions, head size, eye level, and background compliance.",
-    url: "https://dvphotocheck.tech/",
-    siteName: "DVPhotoCheck",
+      "Use DVPhotoCheck (dvphotocheck.tech) to verify and frame your U.S. Diversity Visa (DV Lottery) photo. Free 600x600 px, 240 KB JPEG, head size, eye level, and background check.",
+    url: `${SITE_URL}/`,
+    siteName: SITE_NAME,
     locale: "en_US",
     type: "website",
     images: [
       {
-        url: "/og-image.png",
+        url: DEFAULT_OG_IMAGE,
         width: 1200,
         height: 630,
         alt: "DVPhotoCheck: Free US DV Lottery Photo Checker and 600x600 Validator",
@@ -95,10 +95,10 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "DVPhotoCheck (dvphotocheck.tech) | Free DV Lottery Photo Checker & Validator",
+    title: "DVPhotoCheck (DV Photo Check) | Free DV Lottery Photo Checker & 600x600 Tool",
     description:
       "Free online DV Lottery photo checker at dvphotocheck.tech. Validate 600x600px dimensions, 240 KB JPEG size, head height (50%-69%), eye level, and background 100% locally.",
-    images: ["/og-image.png"],
+    images: [DEFAULT_OG_IMAGE],
   },
 };
 
@@ -107,61 +107,45 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const jsonLd = {
+  const siteJsonLd = {
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "Organization",
+        "@id": `${SITE_URL}/#organization`,
+        name: SITE_NAME,
+        alternateName: ["DV Photo Check", "dvphotocheck", "dvphotocheck.tech"],
+        url: `${SITE_URL}/`,
+        logo: {
+          "@type": "ImageObject",
+          url: `${SITE_URL}/icon-512.png`,
+          width: 512,
+          height: 512,
+        },
+        description:
+          "Independent client-side U.S. Diversity Visa photo validation and preparation suite built against public U.S. Department of State 22 C.F.R. § 42.33 specifications.",
+        knowsAbout: [
+          "U.S. Diversity Visa Photo Requirements",
+          "22 C.F.R. § 42.33",
+          "Form DS-260",
+          "Biometric Passport Photo Framing",
+        ],
+      },
+      {
         "@type": "WebSite",
-        "@id": "https://dvphotocheck.tech/#website",
-        name: "DVPhotoCheck",
+        "@id": `${SITE_URL}/#website`,
+        name: SITE_NAME,
         alternateName: [
           "dvphotocheck",
           "DV Photo Check",
           "dvphotocheck.tech",
           "DV Lottery Photo Checker",
         ],
-        url: "https://dvphotocheck.tech/",
+        url: `${SITE_URL}/`,
+        inLanguage: "en-US",
         publisher: {
-          "@type": "Organization",
-          name: "DVPhotoCheck",
-          url: "https://dvphotocheck.tech/",
-          logo: {
-            "@type": "ImageObject",
-            url: "https://dvphotocheck.tech/icon-512.png",
-            width: 512,
-            height: 512,
-          },
+          "@id": `${SITE_URL}/#organization`,
         },
-      },
-      {
-        "@type": ["WebApplication", "SoftwareApplication"],
-        "@id": "https://dvphotocheck.tech/#webapp",
-        name: "DVPhotoCheck",
-        alternateName: ["dvphotocheck", "DVPhotoCheck: Free DV Lottery Photo Checker"],
-        url: "https://dvphotocheck.tech/",
-        applicationCategory: "UtilityApplication",
-        operatingSystem: "All",
-        browserRequirements: "Requires JavaScript, WebAssembly, and HTML5 Canvas support",
-        offers: {
-          "@type": "Offer",
-          price: "0",
-          priceCurrency: "USD",
-        },
-        description:
-          "Free online DV Lottery photo checker and compliance validator for U.S. Diversity Visa applicants.",
-        image: "https://dvphotocheck.tech/icon-512.png",
-      },
-      {
-        "@type": "FAQPage",
-        "@id": "https://dvphotocheck.tech/#faq",
-        mainEntity: DV_SEO_FAQS.map((item) => ({
-          "@type": "Question",
-          name: item.question,
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: item.answer,
-          },
-        })),
       },
     ],
   };
@@ -173,9 +157,10 @@ export default function RootLayout({
       className={`${plusJakartaSans.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`}
     >
       <head>
+        <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs Context" />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd) }}
         />
       </head>
       <body className="flex flex-col min-h-screen bg-[#fcfbf9] text-[#0f172a] antialiased selection:bg-blue-700/15 selection:text-blue-800 overflow-x-hidden">

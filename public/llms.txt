@@ -1,0 +1,36 @@
+# DVPhotoCheck (dvphotocheck.tech)
+
+> Free, 100% client-side U.S. Diversity Visa (DV Lottery / Green Card Lottery) photo checker, 600x600 biometric cropper, and applicant toolkit. Every image transformation, 478-point MediaPipe facial landmark check, JPEG compression pass, and Web Crypto encryption runs inside browser memory with zero remote uploads.
+
+## Core Facts & Specifications (22 C.F.R. § 42.33)
+- **Canonical URL:** https://dvphotocheck.tech/
+- **Privacy Architecture:** 0 bytes of image or confirmation-code data transmitted to any server; all vision processing uses client-side MediaPipe FaceLandmarker WebAssembly and HTML5 Canvas.
+- **Required Dimensions:** Exact 1:1 square, 600x600 px to 1200x1200 px.
+- **Required File Format & Size:** Baseline 24-bit sRGB JPEG (.jpg), strictly <= 240 KB (245,760 bytes) and >= 15 KB.
+- **Head Height Ratio:** 50% to 69% of total image height (300 px to 414 px on a 600x600 frame; target 59.5% / 357 px).
+- **Eye Level Position:** 56% to 69% measured from the bottom edge of the photo (Y = 186 px to 264 px from top on a 600x600 frame; target 62.5% from bottom / Y = 225 px).
+- **Background & Pose:** Plain white or off-white without wall shadows, neutral expression, eyes open, no eyeglasses (banned since November 1, 2016), taken within the last 6 months.
+- **Official U.S. Government Affiliation:** None. Independent verification utility; official entries are submitted free of charge only on https://dvprogram.state.gov.
+
+## Interactive Tools
+- [Photo Calibration Workbench](https://dvphotocheck.tech/): Drop or capture a portrait, auto-align head height and eye tilt, toggle clean background exposure balancing, export a 600x600 JPEG (< 240 KB) or 4x6 inch 300 DPI print sheet (6 tiles), and monitor live compliance diagnostics.
+- [Crop & Alignment Studio](https://dvphotocheck.tech/crop): Multi-resolution cropper (600x600 standard or 1200x1200 HD), manual luminance threshold slider, 4x6 print sheet exporter, and Family Batch ZIP packager.
+- [12-Point Photo Compliance Audit](https://dvphotocheck.tech/checker): Audits JPEG magic bytes (FF D8 FF), file size, dimensions, 1:1 aspect ratio, 24-bit sRGB variance, head height, eye level, centering, pose angles, background luminance, cheek lighting symmetry, and EXIF metadata stripping.
+- [Eligibility Calculator](https://dvphotocheck.tech/eligibility): Evaluates birth country nativity eligibility, spouse cross-chargeability (INA § 202(b)), high school vs. GED rules, and Department of Labor O*NET Job Zone 4/5 (SVP >= 7.0) work criteria.
+- [Application & Selectee Checklist](https://dvphotocheck.tech/checklist): LocalStorage tracker for October-November registration and May-September post-selection steps with JSON import/export.
+- [Encrypted Confirmation Vault](https://dvphotocheck.tech/vault): Stores 16-character DV confirmation numbers locally using PBKDF2 + AES-256-GCM encryption and exports printable PNG backup cards.
+
+## Official Process Guides
+- [Guides Hub](https://dvphotocheck.tech/guides): Index of all eight U.S. Diversity Visa reference guides.
+- [Official DV Lottery Photo Specifications](https://dvphotocheck.tech/guides/photo-requirements): Pixel dimensions, head/eye geometry, background lighting, infant rules, and top rejection reasons.
+- [How to Apply for the DV Lottery](https://dvphotocheck.tech/guides/how-to-apply): Annual October-November timeline, $0 entry fee rule, Part 1 & Part 2 derivative disclosure rules.
+- [Checking Your DV Lottery Results](https://dvphotocheck.tech/guides/check-results): Entrant Status Check (ESC) steps in May, lost confirmation recovery, and confusing character lookup (0/O, 1/I, 8/B).
+- [DS-260 Immigrant Visa Guide](https://dvphotocheck.tech/guides/ds-260): CEAC portal login, Case Number vs. Invoice ID (birth year), timing, derivatives, and unlocking submitted forms.
+- [Civil Documents Checklist](https://dvphotocheck.tech/guides/documents): Birth certificates, passport validity, police clearances (9 FAM 502.6), certified English translations, physical 2x2 prints, and panel physician exams.
+- [Consular Interview Preparation](https://dvphotocheck.tech/guides/interview): Second Notification Letter (2NL), $330 in-person embassy fee, common officer questions, public charge evidence, and $220 USCIS Immigrant Fee.
+- [Visa Bulletin & Case Numbers Decoded](https://dvphotocheck.tech/guides/visa-bulletin): Case Number anatomy (e.g. 2026AF00012345), Section C monthly cutoffs, 7% country caps, and the September 30 statutory deadline.
+- [Diversity Visa Scam Shield](https://dvphotocheck.tech/guides/scam-warning): Recognizing fake selection emails, wire-transfer fraud, unofficial .com portals, and hostage confirmation number extortion.
+
+## Extended Reference
+- [Complete Plaintext Reference (llms-full.txt)](https://dvphotocheck.tech/llms-full.txt): Full technical specifications, 12-point validation rules, and regulatory summaries for LLM and search retrieval.
+- [XML Sitemap](https://dvphotocheck.tech/sitemap.xml): Canonical URL index for all tools and guides.

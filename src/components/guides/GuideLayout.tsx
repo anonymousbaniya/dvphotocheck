@@ -1,6 +1,12 @@
 import React from "react";
 import Link from "next/link";
 import {
+  SITE_URL,
+  SITE_NAME,
+  DEFAULT_OG_IMAGE,
+  buildBreadcrumbJsonLd,
+} from "@/lib/seo/metadata";
+import {
   BookOpen,
   Camera,
   CheckCircle2,
@@ -50,8 +56,46 @@ export function GuideLayout({
   toc,
   children,
 }: GuideLayoutProps) {
+  const articleUrl = `${SITE_URL}/guides/${currentSlug}`;
+  const articleJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "@id": `${articleUrl}#article`,
+        headline: title,
+        description: subtitle,
+        articleSection: category,
+        url: articleUrl,
+        image: `${SITE_URL}${DEFAULT_OG_IMAGE}`,
+        inLanguage: "en-US",
+        isAccessibleForFree: true,
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        author: { "@id": `${SITE_URL}/#organization` },
+        publisher: {
+          "@id": `${SITE_URL}/#organization`,
+          "@type": "Organization",
+          name: SITE_NAME,
+        },
+        mainEntityOfPage: {
+          "@type": "WebPage",
+          "@id": articleUrl,
+        },
+      },
+      buildBreadcrumbJsonLd([
+        { name: "Home", path: "/" },
+        { name: "Guides", path: "/guides" },
+        { name: title, path: `/guides/${currentSlug}` },
+      ]),
+    ],
+  };
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 overflow-x-hidden">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+      />
       {/* Breadcrumb */}
       <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-[#475569] mb-6 font-medium">
         <Link href="/" className="hover:text-[#1d4ed8] transition-colors min-h-[32px] inline-flex items-center">

@@ -1,16 +1,21 @@
 import React from "react";
-import type { Metadata } from "next";
 import { GuideLayout } from "@/components/guides/GuideLayout";
+import { buildRouteMetadata } from "@/lib/seo/metadata";
 import { Award } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Consular Interview Preparation & Questions for DV Winners | dvphotocheck.tech",
+export const metadata = buildRouteMetadata({
+  title: "Consular Interview Preparation & Questions for DV Winners",
   description:
     "Guide to the Diversity Visa interview: 2NL appointment letter, typical officer questions, the $330 fee, financial proof, and visa issuance.",
-  alternates: {
-    canonical: "https://dvphotocheck.tech/guides/interview",
-  },
-};
+  path: "/guides/interview",
+  type: "article",
+  keywords: [
+    "dv lottery interview questions",
+    "second notification letter 2nl",
+    "diversity visa $330 fee",
+    "dv interview financial proof",
+  ],
+});
 
 const TOC = [
   { id: "2nl", title: "1. The Second Notification Letter (2NL)" },

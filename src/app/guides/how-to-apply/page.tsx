@@ -1,17 +1,22 @@
 import React from "react";
-import type { Metadata } from "next";
 import Link from "next/link";
 import { GuideLayout } from "@/components/guides/GuideLayout";
+import { buildRouteMetadata } from "@/lib/seo/metadata";
 import { AlertTriangle } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "How to Apply for the U.S. Diversity Visa Lottery | dvphotocheck.tech",
+export const metadata = buildRouteMetadata({
+  title: "How to Apply for the U.S. Diversity Visa Lottery",
   description:
-    "Step-by-step walkthrough for entering the official U.S. Green Card Lottery (DV-2026 / DV-2027) on dvprogram.state.gov. Learn entry rules, family derivative requirements, and fee policies.",
-  alternates: {
-    canonical: "https://dvphotocheck.tech/guides/how-to-apply",
-  },
-};
+    "Step-by-step walkthrough for entering the official U.S. Green Card Lottery on dvprogram.state.gov. Learn entry rules, family derivative requirements, and free submission policies.",
+  path: "/guides/how-to-apply",
+  type: "article",
+  keywords: [
+    "how to apply dv lottery",
+    "dvprogram.state.gov entry guide",
+    "diversity visa derivative rules",
+    "green card lottery application",
+  ],
+});
 
 const TOC = [
   { id: "timeline", title: "1. Registration Window & Program Timeline" },

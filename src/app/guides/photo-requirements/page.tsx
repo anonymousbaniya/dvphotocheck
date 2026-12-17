@@ -1,16 +1,21 @@
 import React from "react";
-import type { Metadata } from "next";
 import { GuideLayout } from "@/components/guides/GuideLayout";
+import { buildRouteMetadata } from "@/lib/seo/metadata";
 import { AlertTriangle } from "lucide-react";
 
-export const metadata: Metadata = {
-  title: "Official DV Lottery Photo Requirements & Biometric Specs | dvphotocheck.tech",
+export const metadata = buildRouteMetadata({
+  title: "Official DV Lottery Photo Requirements & Biometric Specs",
   description:
-    "Official U.S. Department of State photo requirements for Diversity Visa (Green Card Lottery). 600x600 px dimensions, 50%-69% head height, eye level rules, and background tolerances.",
-  alternates: {
-    canonical: "https://dvphotocheck.tech/guides/photo-requirements",
-  },
-};
+    "Official U.S. Department of State photo requirements for Diversity Visa (Green Card Lottery): 600x600 px to 1200x1200 px dimensions, 50% to 69% head height, eye level band, and white background rules.",
+  path: "/guides/photo-requirements",
+  type: "article",
+  keywords: [
+    "dv lottery photo requirements",
+    "600x600 dv photo specifications",
+    "22 cfr 42.33 photo rules",
+    "diversity visa photo eye height",
+  ],
+});
 
 const TOC = [
   { id: "dimensions", title: "1. Dimensions, Format & File Size" },
