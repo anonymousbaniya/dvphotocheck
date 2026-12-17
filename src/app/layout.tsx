@@ -130,6 +130,13 @@ export default function RootLayout({
           "Form DS-260",
           "Biometric Passport Photo Framing",
         ],
+        sameAs: ["https://github.com/anonymousbaniya/dvphotocheck"],
+        contactPoint: {
+          "@type": "ContactPoint",
+          contactType: "technical support",
+          url: `${SITE_URL}/contact`,
+          availableLanguage: ["English"],
+        },
       },
       {
         "@type": "WebSite",

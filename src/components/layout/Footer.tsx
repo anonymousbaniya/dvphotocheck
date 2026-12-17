@@ -153,9 +153,23 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-[#475569]">
+        <div className="pt-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-3 text-xs text-[#475569]">
           <p>&copy; {new Date().getFullYear()} DVPhotoCheck (dvphotocheck.tech). All processing occurs locally in browser RAM.</p>
-          <p className="font-mono text-[11px]">22 C.F.R. § 42.33 Reference Suite</p>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[11px]">
+            <Link href="/about" className="hover:text-[#1d4ed8] transition-colors">
+              About
+            </Link>
+            <Link href="/privacy" className="hover:text-[#1d4ed8] transition-colors">
+              Privacy
+            </Link>
+            <Link href="/contact" className="hover:text-[#1d4ed8] transition-colors">
+              Contact
+            </Link>
+            <a href="/llms.txt" className="hover:text-[#1d4ed8] transition-colors">
+              llms.txt
+            </a>
+            <span>22 C.F.R. § 42.33</span>
+          </div>
         </div>
       </div>
     </footer>

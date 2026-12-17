@@ -20,6 +20,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/guides/interview", priority: 0.8, changeFrequency: "monthly" },
     { path: "/guides/visa-bulletin", priority: 0.8, changeFrequency: "monthly" },
     { path: "/guides/scam-warning", priority: 0.8, changeFrequency: "monthly" },
+    { path: "/about", priority: 0.6, changeFrequency: "monthly" },
+    { path: "/privacy", priority: 0.6, changeFrequency: "monthly" },
+    { path: "/contact", priority: 0.6, changeFrequency: "monthly" },
   ];
 
   return routes.map((route) => ({
