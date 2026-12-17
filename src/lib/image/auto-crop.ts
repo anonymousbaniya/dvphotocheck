@@ -1,9 +1,10 @@
 /**
  * Mathematical AI Auto-Crop Engine for U.S. Diversity Visa Photos
- * 
- * Computes exact affine transformations to achieve:
- * - 0.0° horizontal eye level (counter-rotating roll angle)
- * - 59.0% - 59.5% head height ratio (crown to chin)
+ *
+ * Computes affine transform parameters around canvas center (targetCanvasSize / 2)
+ * to achieve:
+ * - 0.0 deg horizontal eye level
+ * - 59.0% head height ratio (crown to chin)
  * - 62.5% eye level measured from bottom (37.5% from top)
  * - Horizontal centering on nose bridge axis
  */
@@ -11,23 +12,19 @@
 import { getFaceLandmarker } from '../vision/mediapipe-singleton';
 
 export interface AutoCropTransform {
-  // Angle in degrees to counter-rotate to level eyes
   rotationDegrees: number;
-  // Bounding square in source image coordinates
   sourceCropBox: {
     x: number;
     y: number;
     size: number;
   };
-  // Canvas coordinate parameters for rendering
   scale: number;
   panX: number;
   panY: number;
-  // Biometric measurements
   metrics: {
     headHeightPx: number;
-    headHeightRatio: number; // ~0.59
-    eyeHeightRatio: number; // ~0.625
+    headHeightRatio: number;
+    eyeHeightRatio: number;
     rollDegrees: number;
     dEyeChin: number;
     crownY: number;
@@ -46,6 +43,7 @@ const RIGHT_OUTER_EYE_IDX = 263;
 
 /**
  * Executes MediaPipe facial landmarking and calculates the optimal crop transform
+ * compatible with center-pivoted canvas rotation.
  */
 export async function calculateAutoCrop(
   image: HTMLImageElement,
@@ -62,55 +60,49 @@ export async function calculateAutoCrop(
 
   const landmarks = result.faceLandmarks[0];
 
-  // Coordinates
   const leftEye = landmarks[LEFT_PUPIL_IDX] || landmarks[LEFT_OUTER_EYE_IDX];
   const rightEye = landmarks[RIGHT_PUPIL_IDX] || landmarks[RIGHT_OUTER_EYE_IDX];
   const chin = landmarks[CHIN_IDX];
   const nose = landmarks[NOSE_IDX];
 
-  const leftEyeX = leftEye.x * w;
   const leftEyeY = leftEye.y * h;
-  const rightEyeX = rightEye.x * w;
+  const leftEyeX = leftEye.x * w;
   const rightEyeY = rightEye.y * h;
+  const rightEyeX = rightEye.x * w;
 
   const eyeY = (leftEyeY + rightEyeY) / 2;
-  const eyeX = (leftEyeX + rightEyeX) / 2;
   const chinY = chin.y * h;
-  const chinX = chin.x * w;
   const noseX = nose.x * w;
 
-  // 1. Calculate Eye Line Roll Angle
   const dy = rightEyeY - leftEyeY;
   const dx = rightEyeX - leftEyeX;
   const rollRadians = Math.atan2(dy, dx);
   const rollDegrees = rollRadians * (180 / Math.PI);
-  // Counter-rotation to level eyes horizontally
   const rotationDegrees = -rollDegrees;
 
-  // 2. Head Height and Crown Estimation
-  // Distance from eye level to chin
   const dEyeChin = Math.abs(chinY - eyeY);
-  // True crown position is estimated at 0.85 * dEyeChin above eyes
   const crownY = Math.max(0, eyeY - 0.85 * dEyeChin);
   const headHeightPx = Math.abs(chinY - crownY);
 
-  // 3. Target Crop Square Side S
-  // Targeting 59.0% of canvas height for head height: S = H_head / 0.59
   const S = Math.max(headHeightPx / 0.59, 100);
-
-  // 4. Center Coordinates
-  // Eyes positioned at 37.5% from top (62.5% from bottom)
-  // Horizontally centered on nose bridge axis
   const cropX = noseX - S / 2;
   const cropY = eyeY - 0.375 * S;
-
-  // Scale factor to map square S to targetCanvasSize
   const scale = targetCanvasSize / S;
 
-  // Pan offsets for canvas center origin
-  // When rotated around center of crop:
-  const panX = (targetCanvasSize / 2) - (noseX * scale);
-  const panY = (0.375 * targetCanvasSize) - (eyeY * scale);
+  // Solve panX/panY so rotating by rotationDegrees around (cx, cy) places (noseX, eyeY) at (tx, ty).
+  const cx = targetCanvasSize / 2;
+  const cy = targetCanvasSize / 2;
+  const tx = targetCanvasSize / 2;
+  const ty = 0.375 * targetCanvasSize;
+  const theta = (rotationDegrees * Math.PI) / 180;
+  const offsetX = tx - cx;
+  const offsetY = ty - cy;
+
+  const preRotateX = cx + offsetX * Math.cos(-theta) - offsetY * Math.sin(-theta);
+  const preRotateY = cy + offsetX * Math.sin(-theta) + offsetY * Math.cos(-theta);
+
+  const panX = preRotateX - noseX * scale;
+  const panY = preRotateY - eyeY * scale;
 
   return {
     rotationDegrees: Math.round(rotationDegrees * 100) / 100,
@@ -135,4 +127,3 @@ export async function calculateAutoCrop(
     },
   };
 }
-

@@ -1,19 +1,18 @@
 import React from "react";
 import Link from "next/link";
-import { 
-  BookOpen, 
-  Camera, 
-  CheckCircle2, 
-  KeyRound, 
-  FileText, 
-  HelpCircle, 
-  ShieldAlert, 
-  Calendar, 
-  TrendingUp, 
-  ExternalLink, 
-  ArrowRight,
+import {
+  BookOpen,
+  Camera,
+  CheckCircle2,
+  KeyRound,
+  FileText,
+  HelpCircle,
+  ShieldAlert,
+  Calendar,
+  TrendingUp,
+  ExternalLink,
   ShieldCheck,
-  ChevronRight
+  ChevronRight,
 } from "lucide-react";
 
 export interface TocItem {
@@ -52,128 +51,127 @@ export function GuideLayout({
   children,
 }: GuideLayoutProps) {
   return (
-    <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-10 overflow-x-hidden">
-      
-      {/* Breadcrumb Navigation */}
-      <nav className="flex items-center gap-1.5 text-xs text-slate-500 mb-6 font-medium">
-        <Link href="/" className="hover:text-blue-600 transition-colors">Home</Link>
-        <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-        <Link href="/guides" className="hover:text-blue-600 transition-colors">Guides Hub</Link>
-        <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-        <span className="text-slate-800 dark:text-slate-200 truncate">{title}</span>
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 overflow-x-hidden">
+      {/* Breadcrumb */}
+      <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-[#475569] mb-6 font-medium">
+        <Link href="/" className="hover:text-[#1d4ed8] transition-colors min-h-[32px] inline-flex items-center">
+          Home
+        </Link>
+        <ChevronRight className="w-3.5 h-3.5 text-[#575e6d] shrink-0" aria-hidden="true" />
+        <Link href="/guides" className="hover:text-[#1d4ed8] transition-colors min-h-[32px] inline-flex items-center">
+          Guides Hub
+        </Link>
+        <ChevronRight className="w-3.5 h-3.5 text-[#575e6d] shrink-0" aria-hidden="true" />
+        <span className="text-[#0f172a] font-semibold truncate">{title}</span>
       </nav>
 
-      {/* Main Grid: Content + Sticky Sidebar */}
+      {/* Content + Sticky Sidebar */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-        
-        {/* Main Article Content (Cols 1-8) */}
         <article className="lg:col-span-8 space-y-8">
-          
-          {/* Header */}
-          <div className="space-y-3 pb-6 border-b border-slate-200 dark:border-slate-800">
-            <div className="flex items-center gap-2">
-              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-100 dark:bg-blue-950/80 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800">
+          <header className="space-y-3 pb-6 border-b border-[#ddd8ce]">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span className="px-2.5 py-0.5 rounded-sm text-[11px] font-mono font-bold bg-[#eff6ff] text-[#1d4ed8] border border-[#bfdbfe]">
                 {category}
               </span>
-              <span className="text-xs text-slate-400 font-mono">Updated: {lastUpdated}</span>
+              <span className="text-xs text-[#475569] font-mono">
+                Cycle: {lastUpdated}
+              </span>
             </div>
-            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 dark:text-white tracking-tight leading-tight">
+            <h1 className="font-editorial text-3xl sm:text-4xl lg:text-[42px] text-[#0f172a] tracking-tight leading-[1.1]">
               {title}
             </h1>
-            <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+            <p className="text-sm sm:text-base text-[#334155] leading-relaxed">
               {subtitle}
             </p>
-          </div>
+          </header>
 
-          {/* Body */}
-          <div className="space-y-8 text-slate-700 dark:text-slate-300 leading-relaxed text-sm sm:text-base">
+          <div className="space-y-8 text-[#334155] leading-relaxed text-sm sm:text-base">
             {children}
           </div>
 
-          {/* Article Footer & Official Resources */}
-          <div className="pt-8 mt-12 border-t border-slate-200 dark:border-slate-800 space-y-4">
-            <div className="p-4 rounded-2xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs text-slate-600 dark:text-slate-400 space-y-2">
-              <p className="font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-emerald-500" />
-                <span>Regulatory Notice &amp; Official Links</span>
+          <div className="pt-8 mt-10 border-t border-[#ddd8ce]">
+            <div className="p-4 sm:p-5 rounded-lg bg-[#f4f2ec] border border-[#ddd8ce] text-xs text-[#334155] space-y-2">
+              <p className="font-bold text-[#0f172a] flex items-center gap-2">
+                <ShieldCheck className="w-4 h-4 text-[#059669]" aria-hidden="true" />
+                <span>Regulatory Notice &amp; Official Portal</span>
               </p>
-              <p>
-                This guide is prepared based on Title 22 of the Code of Federal Regulations (22 C.F.R. § 42.33) and Foreign Affairs Manual (9 FAM 502.6). Always verify instructions on the official U.S. Department of State portal:{" "}
-                <a href="https://dvprogram.state.gov" target="_blank" rel="noopener noreferrer" className="text-blue-600 dark:text-blue-400 underline font-semibold inline-flex items-center gap-0.5">
-                  dvprogram.state.gov <ExternalLink className="w-2.5 h-2.5" />
-                </a>.
+              <p className="leading-relaxed">
+                Prepared from Title 22 of the Code of Federal Regulations (22 C.F.R. § 42.33) and the Foreign Affairs Manual (9 FAM 502.6). Always verify current instructions on the official U.S. Department of State website:{" "}
+                <a
+                  href="https://dvprogram.state.gov"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#1d4ed8] underline font-semibold inline-flex items-center gap-0.5"
+                >
+                  <span>dvprogram.state.gov</span>
+                  <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                </a>
+                .
               </p>
             </div>
           </div>
         </article>
 
-        {/* Sticky Sidebar (Cols 9-12) */}
-        <aside className="lg:col-span-4 space-y-6 lg:sticky lg:top-24">
-          
-          {/* 1. Table of Contents */}
+        {/* Sidebar */}
+        <aside className="lg:col-span-4 space-y-5 lg:sticky lg:top-20">
           {toc.length > 0 && (
-            <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 font-mono">
+            <nav aria-label="On this page" className="p-5 rounded-lg bg-white border border-[#ddd8ce] space-y-3">
+              <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-[#475569]">
                 On This Page
-              </h3>
-              <ul className="space-y-2 text-xs">
+              </h2>
+              <ul className="space-y-1 text-xs sm:text-sm">
                 {toc.map((item) => (
                   <li key={item.id}>
                     <a
                       href={`#${item.id}`}
-                      className="text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors block py-0.5"
+                      className="text-[#334155] hover:text-[#1d4ed8] transition-colors flex items-center min-h-[36px]"
                     >
                       {item.title}
                     </a>
                   </li>
                 ))}
               </ul>
-            </div>
+            </nav>
           )}
 
-          {/* 2. Contextual Tool CTAs */}
-          <div className="p-5 rounded-2xl bg-gradient-to-br from-blue-900/30 to-indigo-900/20 border border-blue-500/30 space-y-3 shadow-md">
-            <div className="flex items-center gap-2 text-blue-600 dark:text-blue-400 font-bold text-xs uppercase tracking-wider">
-              <Camera className="w-4 h-4" />
-              <span>Interactive Utilities</span>
-            </div>
-            <h4 className="text-sm font-bold text-slate-900 dark:text-white">
-              Prepare Your Photo in 15 Seconds
-            </h4>
-            <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-              Use our client-side AI tool to crop and align your photo to exact 600x600 px Department of State specifications.
+          {/* High-Contrast Workbench Tools Box */}
+          <div className="p-5 rounded-lg bg-[#f4f2ec] border border-[#ddd8ce] space-y-3">
+            <h2 className="text-sm font-bold text-[#0f172a]">
+              Photo &amp; Vault Utilities
+            </h2>
+            <p className="text-xs text-[#334155] leading-relaxed">
+              Calibrate your 600×600 px photograph, run the 12-point audit, or save your confirmation number locally.
             </p>
             <div className="space-y-2 pt-1">
               <Link
                 href="/crop"
-                className="w-full py-2.5 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition-colors shadow-sm"
+                className="w-full min-h-[44px] px-3 rounded-md bg-[#1d4ed8] hover:bg-[#1e40af] text-white font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors"
               >
-                <Camera className="w-3.5 h-3.5" />
-                <span>Open AI Photo Cropper</span>
+                <Camera className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Open Crop Studio</span>
               </Link>
               <Link
                 href="/checker"
-                className="w-full py-2 px-3 rounded-xl bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors"
+                className="w-full min-h-[44px] px-3 rounded-md bg-white text-[#0f172a] hover:bg-[#fcfbf9] border border-[#7c8594] font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors"
               >
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
-                <span>12-Point Photo Validator</span>
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#059669]" aria-hidden="true" />
+                <span>12-Point Photo Audit</span>
               </Link>
               <Link
                 href="/vault"
-                className="w-full py-2 px-3 rounded-xl bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors"
+                className="w-full min-h-[44px] px-3 rounded-md bg-white text-[#0f172a] hover:bg-[#fcfbf9] border border-[#7c8594] font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors"
               >
-                <KeyRound className="w-3.5 h-3.5 text-cyan-500" />
-                <span>Encrypted Confirmation Vault</span>
+                <KeyRound className="w-3.5 h-3.5 text-[#1d4ed8]" aria-hidden="true" />
+                <span>Confirmation Vault</span>
               </Link>
             </div>
           </div>
 
-          {/* 3. All Guides Index List */}
-          <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 font-mono">
+          <div className="p-5 rounded-lg bg-white border border-[#ddd8ce] space-y-3">
+            <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-[#475569]">
               All 8 Applicant Guides
-            </h3>
-            <div className="space-y-1.5">
+            </h2>
+            <div className="space-y-1">
               {ALL_GUIDES.map((g) => {
                 const isCurrent = g.slug === currentSlug;
                 const Icon = g.icon;
@@ -181,24 +179,22 @@ export function GuideLayout({
                   <Link
                     key={g.slug}
                     href={`/guides/${g.slug}`}
-                    className={`flex items-center gap-2.5 p-2 rounded-xl text-xs font-medium transition-all ${
+                    aria-current={isCurrent ? "page" : undefined}
+                    className={`flex items-center gap-2.5 px-3 min-h-[40px] rounded-md text-xs font-medium transition-colors ${
                       isCurrent
-                        ? "bg-blue-50 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 font-bold border border-blue-200 dark:border-blue-800"
-                        : "text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white"
+                        ? "bg-[#eff6ff] text-[#1d4ed8] font-bold border border-[#bfdbfe]"
+                        : "text-[#334155] hover:bg-[#f4f2ec] hover:text-[#0f172a]"
                     }`}
                   >
-                    <Icon className="w-3.5 h-3.5 flex-shrink-0" />
+                    <Icon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                     <span className="truncate">{g.title}</span>
                   </Link>
                 );
               })}
             </div>
           </div>
-
         </aside>
-
       </div>
     </div>
   );
 }
-

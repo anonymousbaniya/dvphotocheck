@@ -1,12 +1,12 @@
 import React from "react";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { GuideLayout } from "@/components/guides/GuideLayout";
-import { FileText, CheckCircle2, AlertTriangle, ExternalLink, Calendar, Users, Camera } from "lucide-react";
+import { FileText } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "DS-260 Immigrant Visa Form Guide for DV Selectees — dvphotocheck.tech",
-  description: "Comprehensive step-by-step DS-260 filing guide for DV Lottery winners: CEAC portal access, Case Number priority, civil document preparation, and interview scheduling.",
+  title: "DS-260 Immigrant Visa Form Guide for DV Selectees | dvphotocheck.tech",
+  description:
+    "Step-by-step DS-260 filing guide for DV Lottery winners: CEAC portal access, Case Number priority, civil document preparation, and interview scheduling.",
   alternates: {
     canonical: "https://dvphotocheck.tech/guides/ds-260",
   },
@@ -25,88 +25,92 @@ export default function DS260GuidePage() {
     <GuideLayout
       currentSlug="ds-260"
       title="DS-260 Immigrant Visa Electronic Application Guide"
-      subtitle="The essential roadmap for DV Lottery winners filing Form DS-260 with the Kentucky Consular Center (KCC)."
+      subtitle="Walkthrough for DV Lottery selectees filing Form DS-260 with the Kentucky Consular Center (KCC)."
       category="Post-Selection"
       toc={TOC}
     >
-      <div className="p-5 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800 text-indigo-950 dark:text-indigo-200 text-sm space-y-2">
+      <div className="p-5 rounded-lg bg-[#eff6ff] border border-[#bfdbfe] text-[#0f172a] text-sm space-y-2">
         <p className="font-bold flex items-center gap-2">
-          <FileText className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+          <FileText className="w-4 h-4 text-[#1d4ed8]" aria-hidden="true" />
           <span>Form DS-260 is Your Formal Visa Application</span>
         </p>
-        <p className="text-xs sm:text-sm leading-relaxed">
-          Being selected in the DV Lottery does NOT automatically grant you a Green Card. It only qualifies you to apply for one of the ~55,000 available immigrant visas. Form DS-260 is the formal legal application processed by the Department of State.
+        <p className="text-xs sm:text-sm text-[#334155] leading-relaxed">
+          Selection in the DV Lottery does not grant a Green Card automatically. It qualifies you to apply for one of roughly 55,000 available immigrant visas using Form DS-260.
         </p>
       </div>
 
-      <section id="overview" className="space-y-4">
-        <h2 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
+      <section id="overview" className="space-y-3">
+        <h2 className="text-xl sm:text-2xl font-bold text-[#0f172a]">
           1. What is Form DS-260?
         </h2>
         <p>
-          Form DS-260 (Immigrant Visa Electronic Application) is an extensive online form administered through the Consular Electronic Application Center (CEAC). It collects detailed biographical, residential, educational, work, and security history for every applicant seeking an immigrant visa.
+          Form DS-260 (Immigrant Visa Electronic Application) is submitted online through the Consular Electronic Application Center (CEAC). It records biographical, residential, education, employment, and security history for every applicant.
         </p>
       </section>
 
-      <section id="ceac-login" className="space-y-4">
-        <h2 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
+      <section id="ceac-login" className="space-y-3">
+        <h2 className="text-xl sm:text-2xl font-bold text-[#0f172a]">
           2. Accessing the CEAC Portal
         </h2>
         <p>
-          To access your DS-260, go to{" "}
-          <a href="https://ceac.state.gov/IV" target="_blank" rel="noopener noreferrer" className="text-blue-600 dark:text-blue-400 underline font-semibold">
+          Sign in at{" "}
+          <a
+            href="https://ceac.state.gov/IV"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[#1d4ed8] underline font-semibold"
+          >
             ceac.state.gov/IV
           </a>{" "}
-          and enter:
+          with:
         </p>
         <ul className="list-disc pl-5 space-y-1.5 text-sm">
-          <li><strong>Case Number:</strong> Your 14-character Case Number without spaces (e.g. <code>2026AF00012345</code> or <code>2026EU00008765</code>).</li>
-          <li><strong>Invoice ID Number:</strong> For DV applicants, your Invoice ID is your <strong>Principal Entrant Year of Birth (YYYY)</strong>.</li>
-          <li>Select your role as <strong>&quot;Applicant&quot;</strong> and complete the CAPTCHA.</li>
+          <li><strong>Case Number:</strong> Your 14-character Case Number without spaces (such as <code>2026AF00012345</code>).</li>
+          <li><strong>Invoice ID Number:</strong> For DV selectees, your Invoice ID is the Principal Entrant&apos;s <strong>Year of Birth (YYYY)</strong>.</li>
+          <li>Select <strong>&quot;Applicant&quot;</strong> as your role and complete the verification step.</li>
         </ul>
       </section>
 
-      <section id="timing" className="space-y-4">
-        <h2 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
+      <section id="timing" className="space-y-3">
+        <h2 className="text-xl sm:text-2xl font-bold text-[#0f172a]">
           3. When Should You Submit Form DS-260?
         </h2>
         <p>
-          The Department of State selects approximately 100,000 to 140,000 applicants worldwide for only 55,000 available visas. Visas are issued strictly on a first-come, first-served basis according to regional Case Numbers:
+          The Department of State selects more entrants than the annual 55,000 visa cap, and interviews are scheduled according to regional Case Number rank and KCC processing completion:
         </p>
-        <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm space-y-2 not-prose">
-          <p className="font-bold text-slate-900 dark:text-white">Strategic Filing Rule:</p>
-          <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
-            Filing early (May–June) is generally recommended because KCC requires time to process background checks before your Case Number becomes current in the monthly Visa Bulletin. However, accuracy is paramount—never submit rushed or falsified information.
+        <div className="p-4 rounded-lg bg-[#f4f2ec] border border-[#ddd8ce] text-xs sm:text-sm space-y-1.5">
+          <p className="font-bold text-[#0f172a]">Filing Guidance</p>
+          <p className="text-[#334155] leading-relaxed">
+            Filing early (May or June) allows KCC time to clear background processing before your Case Number turns current in the Visa Bulletin. Take care to verify every date and address before signing, as errors require unlocking the form.
           </p>
         </div>
       </section>
 
-      <section id="family" className="space-y-4">
-        <h2 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
+      <section id="family" className="space-y-3">
+        <h2 className="text-xl sm:text-2xl font-bold text-[#0f172a]">
           4. Derivative Applications (Spouses &amp; Children)
         </h2>
         <p>
-          A separate DS-260 form must be submitted for <strong>EACH family member</strong> immigrating with you. The primary applicant and all accompanying derivatives must complete their individual forms before KCC will schedule an interview appointment.
+          Submit a separate DS-260 for <strong>each family member</strong> immigrating with you. All accompanying family forms must be completed before KCC schedules the interview.
         </p>
         <p>
-          If you got married or had a child after submitting your initial lottery entry in October, you can add them to your CEAC case by notifying the Kentucky Consular Center with certified birth/marriage certificates.
+          If you married or had a child after the October entry window, contact KCC with certified marriage or birth records to add eligible derivatives to your CEAC case.
         </p>
       </section>
 
-      <section id="unlocking" className="space-y-4">
-        <h2 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
+      <section id="unlocking" className="space-y-3">
+        <h2 className="text-xl sm:text-2xl font-bold text-[#0f172a]">
           5. How to Unlock a Submitted DS-260
         </h2>
         <p>
-          Once you sign and submit Form DS-260, it becomes read-only. If you discover a significant error or change your passport details, you must contact KCC (or the embassy if your case has already been transferred) to request that your form be unlocked:
+          Once signed and submitted, Form DS-260 becomes read-only. To fix a material mistake or update passport details, email KCC (or the embassy if your case was already transferred):
         </p>
         <ul className="list-disc pl-5 space-y-1.5 text-sm">
           <li>Email: <strong>KCCDV@state.gov</strong></li>
           <li>Subject: <code>Case Number: 2026AF00012345 - Unlock DS-260 Request</code></li>
-          <li>Include Principal Applicant full name, date of birth, and exact reason for the correction.</li>
+          <li>Include the Principal Applicant&apos;s full name, date of birth, and exact reason for reopening.</li>
         </ul>
       </section>
-
     </GuideLayout>
   );
 }

@@ -1,21 +1,44 @@
 import type { Metadata, Viewport } from "next";
+import { Instrument_Serif, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { DV_SEO_FAQS } from "@/lib/constants/seo-faqs";
 
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-sans",
+  display: "swap",
+});
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: ["400"],
+  style: ["normal", "italic"],
+  variable: "--font-serif",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-mono",
+  display: "swap",
+});
+
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  themeColor: "#ffffff",
+  themeColor: "#fcfbf9",
 };
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://dvphotocheck.tech"),
   title: {
-    default: "DVPhotoCheck (dvphotocheck.tech) – Free DV Lottery Photo Checker & Validator",
+    default: "DVPhotoCheck (dvphotocheck.tech) | Free DV Lottery Photo Checker & Validator",
     template: "%s | DVPhotoCheck",
   },
   description:
@@ -54,7 +77,7 @@ export const metadata: Metadata = {
     shortcut: "/favicon.ico",
   },
   openGraph: {
-    title: "DVPhotoCheck (dvphotocheck.tech) – Free DV Lottery Photo Checker & Validator",
+    title: "DVPhotoCheck (dvphotocheck.tech) | Free DV Lottery Photo Checker & Validator",
     description:
       "DVPhotoCheck (dvphotocheck.tech) is a free online DV Lottery and US Visa photo checker. Instantly validate 600x600px dimensions, head size, eye level, and background compliance.",
     url: "https://dvphotocheck.tech/",
@@ -66,13 +89,13 @@ export const metadata: Metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "DVPhotoCheck — Free US DV Lottery Photo Checker & 600x600 Validator",
+        alt: "DVPhotoCheck: Free US DV Lottery Photo Checker and 600x600 Validator",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "DVPhotoCheck (dvphotocheck.tech) – Free DV Lottery Photo Checker & Validator",
+    title: "DVPhotoCheck (dvphotocheck.tech) | Free DV Lottery Photo Checker & Validator",
     description:
       "Free online DV Lottery photo checker at dvphotocheck.tech. Validate 600x600px dimensions, 240 KB JPEG size, head height (50%-69%), eye level, and background 100% locally.",
     images: ["/og-image.png"],
@@ -114,7 +137,7 @@ export default function RootLayout({
         "@type": ["WebApplication", "SoftwareApplication"],
         "@id": "https://dvphotocheck.tech/#webapp",
         name: "DVPhotoCheck",
-        alternateName: ["dvphotocheck", "DVPhotoCheck — Free DV Lottery Photo Checker"],
+        alternateName: ["dvphotocheck", "DVPhotoCheck: Free DV Lottery Photo Checker"],
         url: "https://dvphotocheck.tech/",
         applicationCategory: "UtilityApplication",
         operatingSystem: "All",
@@ -144,17 +167,27 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" suppressHydrationWarning className="light">
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${plusJakartaSans.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`}
+    >
       <head>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="flex flex-col min-h-screen bg-slate-50 text-slate-900 antialiased selection:bg-blue-500/20 selection:text-blue-500 overflow-x-hidden">
+      <body className="flex flex-col min-h-screen bg-[#fcfbf9] text-[#0f172a] antialiased selection:bg-blue-700/15 selection:text-blue-800 overflow-x-hidden">
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2.5 focus:bg-[#0f172a] focus:text-white focus:text-sm focus:font-semibold focus:rounded-md"
+        >
+          Skip to main content
+        </a>
         <ThemeProvider>
           <Navbar />
-          <main id="top" className="flex-1 w-full overflow-x-hidden">
+          <main id="main-content" className="flex-1 w-full overflow-x-hidden">
             {children}
           </main>
           <Footer />

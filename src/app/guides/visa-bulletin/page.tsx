@@ -1,12 +1,12 @@
 import React from "react";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { GuideLayout } from "@/components/guides/GuideLayout";
-import { TrendingUp, AlertTriangle, Calendar, ExternalLink, Globe2 } from "lucide-react";
+import { TrendingUp, AlertTriangle } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Visa Bulletin & DV Case Numbers Decoded — dvphotocheck.tech",
-  description: "Learn how Diversity Visa Case Numbers work, regional rank cutoffs (AF, AS, EU, SA, OC), reading the monthly Visa Bulletin, and the September 30 deadline.",
+  title: "Visa Bulletin & DV Case Numbers Decoded | dvphotocheck.tech",
+  description:
+    "Learn how Diversity Visa Case Numbers work, regional rank cutoffs (AF, AS, EU, SA, OC), reading the monthly Visa Bulletin, and the September 30 deadline.",
   alternates: {
     canonical: "https://dvphotocheck.tech/guides/visa-bulletin",
   },
@@ -16,7 +16,7 @@ const TOC = [
   { id: "case-number-anatomy", title: "1. Anatomy of a DV Case Number" },
   { id: "how-cutoffs-work", title: "2. How Monthly Cutoffs Work" },
   { id: "reading-bulletin", title: "3. Reading Section C of the Visa Bulletin" },
-  { id: "regional-quotas", title: "4. Regional Caps & Ineligible Allocations" },
+  { id: "regional-quotas", title: "4. Regional Caps & Single-Country Limits" },
   { id: "sept-30-deadline", title: "5. The Absolute September 30 Deadline" },
 ];
 
@@ -24,108 +24,120 @@ export default function VisaBulletinGuidePage() {
   return (
     <GuideLayout
       currentSlug="visa-bulletin"
-      title="The Visa Bulletin &amp; DV Case Numbers Decoded"
-      subtitle="How regional rank numbers, monthly cutoffs, and visa quotas dictate when you can be scheduled for an interview."
+      title="The Visa Bulletin & DV Case Numbers Decoded"
+      subtitle="How regional rank numbers, monthly cutoffs, and statutory caps govern interview scheduling."
       category="Case Number Analytics"
       toc={TOC}
     >
-      <div className="p-5 rounded-2xl bg-purple-50/70 dark:bg-purple-950/40 border border-purple-200 dark:border-purple-800 text-purple-950 dark:text-purple-200 text-sm space-y-2">
+      <div className="p-5 rounded-lg bg-[#eff6ff] border border-[#bfdbfe] text-[#0f172a] text-sm space-y-2">
         <p className="font-bold flex items-center gap-2">
-          <TrendingUp className="w-4 h-4 text-purple-600 dark:text-purple-400" />
-          <span>Case Numbers Determine Your Priority Order</span>
+          <TrendingUp className="w-4 h-4 text-[#1d4ed8]" aria-hidden="true" />
+          <span>Case Numbers Determine Interview Priority</span>
         </p>
-        <p className="text-xs sm:text-sm leading-relaxed">
-          Diversity Visa processing is not scheduled randomly. Interviews are offered strictly in order of numerical ranking within each geographical region. A lower number means an earlier interview.
+        <p className="text-xs sm:text-sm text-[#334155] leading-relaxed">
+          Diversity Visa interviews are scheduled strictly by numerical rank within each geographical region once KCC has processed your DS-260. Lower numbers are scheduled earlier.
         </p>
       </div>
 
-      <section id="case-number-anatomy" className="space-y-4">
-        <h2 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
+      <section id="case-number-anatomy" className="space-y-3">
+        <h2 className="text-xl sm:text-2xl font-bold text-[#0f172a]">
           1. Anatomy of a DV Case Number
         </h2>
         <p>
-          Found on your Selection Notification Letter, a Case Number has 14 characters formatted as:
+          Printed on your Selection Notification Letter, a Case Number has 14 characters structured into three segments:
         </p>
-        <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 text-center font-mono not-prose">
-          <span className="text-xl sm:text-2xl font-black text-white tracking-widest">
-            <span className="text-blue-400">2026</span>
-            <span className="text-purple-400">AF</span>
-            <span className="text-slate-500">000</span>
-            <span className="text-emerald-400">12345</span>
+        <div className="p-5 rounded-lg bg-[#0f172a] border border-[#334155] text-center font-mono">
+          <span className="text-xl sm:text-2xl font-bold text-white tracking-widest">
+            <span className="text-[#93c5fd]">2026</span>
+            <span className="text-[#fcd34d]">AF</span>
+            <span className="text-[#94a3b8]">000</span>
+            <span className="text-[#6ee7b7]">12345</span>
           </span>
-          <div className="mt-3 grid grid-cols-3 text-[11px] text-slate-400 border-t border-slate-800 pt-3">
-            <div><span className="text-blue-400 font-bold block">2026</span>Fiscal Year</div>
-            <div><span className="text-purple-400 font-bold block">AF</span>Region Code</div>
-            <div><span className="text-emerald-400 font-bold block">12345</span>Rank Position</div>
+          <div className="mt-4 grid grid-cols-3 text-xs text-[#cbd5e1] border-t border-[#334155] pt-3">
+            <div>
+              <span className="text-[#93c5fd] font-bold block">2026</span>Fiscal Year
+            </div>
+            <div>
+              <span className="text-[#fcd34d] font-bold block">AF</span>Region Code
+            </div>
+            <div>
+              <span className="text-[#6ee7b7] font-bold block">12345</span>Rank Position
+            </div>
           </div>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs font-mono not-prose">
-          <div className="p-2.5 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs font-mono">
+          <div className="p-2.5 rounded-sm bg-white border border-[#ddd8ce]">
             <strong>AF:</strong> Africa
           </div>
-          <div className="p-2.5 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+          <div className="p-2.5 rounded-sm bg-white border border-[#ddd8ce]">
             <strong>AS:</strong> Asia
           </div>
-          <div className="p-2.5 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+          <div className="p-2.5 rounded-sm bg-white border border-[#ddd8ce]">
             <strong>EU:</strong> Europe
           </div>
-          <div className="p-2.5 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+          <div className="p-2.5 rounded-sm bg-white border border-[#ddd8ce]">
             <strong>NA:</strong> North America (Bahamas)
           </div>
-          <div className="p-2.5 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+          <div className="p-2.5 rounded-sm bg-white border border-[#ddd8ce]">
             <strong>OC:</strong> Oceania
           </div>
-          <div className="p-2.5 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+          <div className="p-2.5 rounded-sm bg-white border border-[#ddd8ce]">
             <strong>SA:</strong> South America / Caribbean
           </div>
         </div>
       </section>
 
-      <section id="how-cutoffs-work" className="space-y-4">
-        <h2 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
+      <section id="how-cutoffs-work" className="space-y-3">
+        <h2 className="text-xl sm:text-2xl font-bold text-[#0f172a]">
           2. How Monthly Cutoffs Work
         </h2>
         <p>
-          Around the 8th to 15th of each month, the Department of State publishes the <strong>Visa Bulletin</strong> on travel.state.gov. In Section C (Diversity Immigrant Category), it announces cutoff numbers for the upcoming two months.
+          Between the 8th and 15th of each month, the Department of State publishes the <strong>Visa Bulletin</strong> on travel.state.gov. Each monthly edition lists maximum eligible Case Numbers for the active month and projections for the following month.
         </p>
         <p>
-          If the published cutoff for Africa for July is <strong>45,000</strong>, any applicant with an African Case Number <strong>below 45,000</strong> whose DS-260 is fully processed is eligible for interview scheduling. If marked <strong>&quot;Current&quot;</strong>, all processed cases in that region are eligible regardless of number.
+          For example, if the Africa cutoff is <strong>45,000</strong>, applicants with African Case Numbers <strong>below 45,000</strong> whose DS-260 processing is complete become eligible for embassy interview scheduling.
         </p>
       </section>
 
-      <section id="regional-quotas" className="space-y-4">
-        <h2 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
-          3. Regional &amp; Single-Country Caps
+      <section id="reading-bulletin" className="space-y-3">
+        <h2 className="text-xl sm:text-2xl font-bold text-[#0f172a]">
+          3. Reading Section C of the Visa Bulletin
         </h2>
         <p>
-          Under the Immigration and Nationality Act:
+          Scroll to <strong>Section C (Diversity Immigrant Category)</strong> in the Visa Bulletin. Two tables appear: the current month allocation and the advance notification for next month.
         </p>
         <ul className="list-disc pl-5 space-y-1.5 text-sm">
-          <li>No single country may receive more than <strong>7%</strong> (approx. 3,850 visas) of the total available diversity visas in any fiscal year.</li>
-          <li>High-demand countries (e.g., Egypt, Algeria, Uzbekistan, Nepal) often have lower country-specific cutoffs published in the Visa Bulletin to avoid exceeding the 7% ceiling.</li>
+          <li><strong>Numeric Cutoff (e.g. 28,500):</strong> Only Case Numbers strictly below that number are current in that region.</li>
+          <li><strong>&quot;Current&quot; (C):</strong> All processed Case Numbers in that region are eligible regardless of rank.</li>
+          <li><strong>Country Exception Row:</strong> Certain high-volume countries list a separate lower numeric cutoff directly under the region row.</li>
         </ul>
       </section>
 
-      <section id="sept-30-deadline" className="space-y-4">
-        <h2 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
-          4. The Absolute September 30 Fiscal Year Cutoff
+      <section id="regional-quotas" className="space-y-3">
+        <h2 className="text-xl sm:text-2xl font-bold text-[#0f172a]">
+          4. Regional &amp; Single-Country Caps
         </h2>
-        <div className="p-5 rounded-2xl bg-red-50 dark:bg-red-950/40 border border-red-300 dark:border-red-800 text-xs sm:text-sm space-y-2 not-prose">
-          <p className="font-bold text-red-900 dark:text-red-200 flex items-center gap-2">
-            <AlertTriangle className="w-5 h-5 text-red-600 dark:text-red-400" />
-            <span>Strict Statutory Midnight Deadline</span>
+        <ul className="list-disc pl-5 space-y-1.5 text-sm">
+          <li>No single country may receive more than <strong>7%</strong> (roughly 3,850 visas) of all diversity visas issued in a fiscal year.</li>
+          <li>Countries approaching the 7% cap receive tighter country-specific cutoffs in Section C (for example Egypt, Nepal, or Uzbekistan).</li>
+        </ul>
+      </section>
+
+      <section id="sept-30-deadline" className="space-y-3">
+        <h2 className="text-xl sm:text-2xl font-bold text-[#0f172a]">
+          5. The Absolute September 30 Fiscal Year Deadline
+        </h2>
+        <div className="p-5 rounded-lg bg-[#fff1f2] border border-[#fecdd3] text-[#9f1239] text-xs sm:text-sm space-y-2">
+          <p className="font-bold flex items-center gap-2">
+            <AlertTriangle className="w-5 h-5 shrink-0" aria-hidden="true" />
+            <span>Statutory Midnight Cutoff</span>
           </p>
-          <p className="text-red-800 dark:text-red-300 leading-relaxed">
-            By U.S. law (INA § 204(a)(1)(I)(ii)(II)), eligibility for a Diversity Visa strictly terminates at midnight on <strong>September 30</strong> of the program fiscal year.
-          </p>
-          <p className="text-red-800 dark:text-red-300 leading-relaxed">
-            No visa can be issued after September 30, even if your interview was already conducted or your background checks were delayed. This is why having your DS-260 and civil documents in perfect order early is crucial.
+          <p className="leading-relaxed">
+            By statute (INA § 204(a)(1)(I)(ii)(II)), DV eligibility expires at midnight on <strong>September 30</strong> of the fiscal year. No diversity visa can be issued after September 30, even if an interview already took place.
           </p>
         </div>
       </section>
-
     </GuideLayout>
   );
 }
-

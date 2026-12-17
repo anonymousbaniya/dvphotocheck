@@ -1,12 +1,12 @@
 import React from "react";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { GuideLayout } from "@/components/guides/GuideLayout";
-import { HelpCircle, CheckCircle2, AlertTriangle, Calendar, Award, DollarSign } from "lucide-react";
+import { Award } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Consular Interview Preparation & Questions for DV Winners — dvphotocheck.tech",
-  description: "Comprehensive guide to the Diversity Visa interview: 2NL appointment letter, typical officer questions, the $330 fee, financial proof, and visa issuance.",
+  title: "Consular Interview Preparation & Questions for DV Winners | dvphotocheck.tech",
+  description:
+    "Guide to the Diversity Visa interview: 2NL appointment letter, typical officer questions, the $330 fee, financial proof, and visa issuance.",
   alternates: {
     canonical: "https://dvphotocheck.tech/guides/interview",
   },
@@ -25,93 +25,84 @@ export default function InterviewGuidePage() {
     <GuideLayout
       currentSlug="interview"
       title="Consular Interview Preparation for DV Selectees"
-      subtitle="How to ace your embassy interview, answer officer questions, and successfully receive your immigrant visa."
+      subtitle="What to expect at your embassy appointment, common officer questions, and post-approval steps."
       category="Interview Day"
       toc={TOC}
     >
-      <div className="p-5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-300 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200 text-sm space-y-2">
+      <div className="p-5 rounded-lg bg-[#ecfdf5] border border-[#a7f3d0] text-[#065f46] text-sm space-y-2">
         <p className="font-bold flex items-center gap-2">
-          <Award className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-          <span>The Final Stage of the Diversity Visa Journey</span>
+          <Award className="w-4 h-4 text-[#059669]" aria-hidden="true" />
+          <span>The Final Stage of the Diversity Visa Process</span>
         </p>
         <p className="text-xs sm:text-sm leading-relaxed">
-          The interview is typically short (5 to 15 minutes), but decisive. The consular officer will review your original documents, verify high school or work qualifications, ensure family derivatives are genuine, and confirm you are not inadmissible under U.S. immigration law.
+          Most consular interviews last 5 to 15 minutes. The officer reviews original civil documents, verifies high school or work qualifications, confirms derivative relationships, and tests admissibility under U.S. immigration law.
         </p>
       </div>
 
-      <section id="2nl" className="space-y-4">
-        <h2 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
+      <section id="2nl" className="space-y-3">
+        <h2 className="text-xl sm:text-2xl font-bold text-[#0f172a]">
           1. The Second Notification Letter (2NL)
         </h2>
         <p>
-          When your regional Case Number is about to become current in the monthly Visa Bulletin and KCC has finished processing your DS-260, you will receive an email stating: <em>&quot;There has been an update to your case status. Please log in to dvprogram.state.gov.&quot;</em>
-        </p>
-        <p>
-          This is the <strong>Second Notification Letter (2NL)</strong>. It informs you of your exact interview date, time, and embassy location. Print several copies of this appointment letter.
+          Once your Case Number nears cutoff in the Visa Bulletin and KCC completes processing, you receive an email prompt to log into dvprogram.state.gov. Your updated page displays the <strong>Second Notification Letter (2NL)</strong> with your interview date, time, and embassy address.
         </p>
       </section>
 
-      <section id="fee" className="space-y-4">
-        <h2 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
+      <section id="fee" className="space-y-3">
+        <h2 className="text-xl sm:text-2xl font-bold text-[#0f172a]">
           2. The $330 Diversity Visa Application Fee
         </h2>
-        <p>
-          Before speaking to the consular officer, you will be directed to the embassy cashier window:
-        </p>
         <ul className="list-disc pl-5 space-y-1.5 text-sm">
           <li><strong>Amount:</strong> $330 USD per applicant (including spouse and each child).</li>
-          <li><strong>Payment Mode:</strong> Cash (U.S. Dollars or local currency equivalent) or major credit cards.</li>
-          <li><strong>Non-Refundable:</strong> If your visa is denied, this fee is non-refundable by law.</li>
+          <li><strong>Payment Method:</strong> Paid strictly at the embassy cashier window (cash USD, local currency, or card depending on post).</li>
+          <li><strong>Non-Refundable:</strong> Statutory application fees cannot be refunded if a visa is refused.</li>
         </ul>
       </section>
 
-      <section id="questions" className="space-y-4">
-        <h2 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
-          3. Top 10 Common Consular Officer Questions
+      <section id="questions" className="space-y-3">
+        <h2 className="text-xl sm:text-2xl font-bold text-[#0f172a]">
+          3. Common Consular Officer Questions
         </h2>
-        <div className="space-y-3 not-prose">
+        <div className="divide-y divide-[#ddd8ce] border border-[#ddd8ce] rounded-lg bg-white text-xs sm:text-sm">
           {[
-            { q: "Where were you born?", a: "Validates your claimed native country of chargeability." },
-            { q: "What is your highest level of education?", a: "Verifies high school 12-year curriculum certificate." },
-            { q: "What do you do for work?", a: "Cross-checks DS-260 employment history and O*NET qualifications." },
-            { q: "When and where did you get married?", a: "Crucial for marriages entered into after lottery submission to test validity." },
-            { q: "Where do you plan to live in the United States?", a: "Reviewing your initial destination address." },
-            { q: "Do you have relatives or friends in the U.S.?", a: "Checks support network and address provided on DS-260." },
-            { q: "Have you ever been arrested or convicted of a crime?", a: "Mandatory statutory admissibility question." },
-            { q: "Have you ever lived in the U.S. illegally or overstayed a visa?", a: "Testing 3-year / 10-year unlawful presence bars." },
-          ].map((item, idx) => (
-            <div key={idx} className="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs sm:text-sm">
-              <p className="font-bold text-slate-900 dark:text-white">Q: {item.q}</p>
-              <p className="text-slate-500 dark:text-slate-400 text-xs mt-1">Context: {item.a}</p>
+            { q: "Where were you born?", a: "Confirms native country of chargeability." },
+            { q: "What is your highest level of education?", a: "Verifies 12-year high school curriculum diploma." },
+            { q: "What is your occupation?", a: "Cross-checks DS-260 work history and O*NET Job Zone criteria." },
+            { q: "When and where did you get married?", a: "Tests bona fide marriage validity, especially marriages after entry." },
+            { q: "Where will you live in the United States?", a: "Confirms initial U.S. destination address." },
+            { q: "Have you ever been arrested or convicted?", a: "Statutory admissibility verification." },
+            { q: "Have you ever overstayed a U.S. visa?", a: "Checks 3-year and 10-year unlawful presence bars." },
+          ].map((item) => (
+            <div key={item.q} className="p-3.5 sm:p-4">
+              <p className="font-bold text-[#0f172a]">{item.q}</p>
+              <p className="text-[#475569] text-xs mt-1">{item.a}</p>
             </div>
           ))}
         </div>
       </section>
 
-      <section id="public-charge" className="space-y-4">
-        <h2 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
+      <section id="public-charge" className="space-y-3">
+        <h2 className="text-xl sm:text-2xl font-bold text-[#0f172a]">
           4. Financial Self-Sufficiency &amp; Public Charge
         </h2>
         <p>
-          Under INA § 212(a)(4), applicants who are likely to become a public charge are inadmissible. You must demonstrate that you can financially support yourself and your family in the U.S.:
+          Under INA § 212(a)(4), applicants must show they are unlikely to become a public charge through:
         </p>
         <ul className="list-disc pl-5 space-y-1.5 text-sm">
-          <li><strong>Personal Savings:</strong> Bank statements showing sufficient liquid assets.</li>
-          <li><strong>Affidavit of Support (Form I-134):</strong> Optional but recommended if your savings are modest, signed by a U.S. citizen or permanent resident friend/relative.</li>
-          <li><strong>Job Offer or Skills:</strong> Employability in your profession.</li>
+          <li><strong>Personal Savings:</strong> Recent bank statements showing accessible funds.</li>
+          <li><strong>Form I-134 (Declaration of Financial Support):</strong> Optional sponsorship document signed by a U.S. citizen or permanent resident.</li>
+          <li><strong>Employment Readiness:</strong> Relevant professional skills or a U.S. job offer.</li>
         </ul>
       </section>
 
-      <section id="aftermath" className="space-y-4">
-        <h2 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
+      <section id="aftermath" className="space-y-3">
+        <h2 className="text-xl sm:text-2xl font-bold text-[#0f172a]">
           5. After Visa Approval
         </h2>
         <p>
-          If approved, the consular officer will keep your passport to print the machine-readable immigrant visa foil (valid for up to 6 months, matching medical exam expiration). You will also receive instructions to pay the <strong>$220 USCIS Immigrant Fee</strong> online before your physical Green Card is produced.
+          If approved, the embassy prints an immigrant visa foil in your passport valid up to your medical exam expiration (typically 6 months). Before entering the United States, pay the <strong>$220 USCIS Immigrant Fee</strong> online so your physical Green Card is issued after arrival.
         </p>
       </section>
-
     </GuideLayout>
   );
 }
-

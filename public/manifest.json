@@ -1,13 +1,13 @@
 {
-  "name": "DVPhotoCheck — Free DV Lottery Photo Checker",
+  "name": "DVPhotoCheck: Free DV Lottery Photo Checker",
   "short_name": "DVPhotoCheck",
-  "description": "DVPhotoCheck (dvphotocheck.tech) — 100% Client-Side U.S. Diversity Visa Photo Checker & 600x600 Biometric Validator. Zero server uploads.",
+  "description": "DVPhotoCheck (dvphotocheck.tech) is a client-side U.S. Diversity Visa photo checker and 600x600 biometric validator with zero server uploads.",
   "start_url": "/",
   "id": "/",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#090d16",
-  "theme_color": "#2563eb",
+  "background_color": "#fcfbf9",
+  "theme_color": "#1d4ed8",
   "categories": ["utilities", "productivity", "photo"],
   "icons": [
     {
@@ -36,19 +36,19 @@
   ],
   "shortcuts": [
     {
-      "name": "AI Photo Cropper",
+      "name": "Crop Studio",
       "url": "/crop",
-      "description": "1-Click AI biometric cropping and rotation"
+      "description": "Biometric cropping, rotation, and 4x6 print sheet export"
     },
     {
-      "name": "12-Point Photo Validator",
+      "name": "12-Point Photo Audit",
       "url": "/checker",
-      "description": "Audit your existing photo against DoS specs"
+      "description": "Audit your photo against Department of State specs"
     },
     {
       "name": "Confirmation Vault",
       "url": "/vault",
-      "description": "Secure encrypted confirmation storage"
+      "description": "Encrypted local confirmation number storage"
     }
   ]
 }

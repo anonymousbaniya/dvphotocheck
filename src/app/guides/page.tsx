@@ -1,24 +1,12 @@
 import React from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { 
-  BookOpen, 
-  ArrowRight, 
-  Camera, 
-  CheckCircle2, 
-  FileText, 
-  HelpCircle, 
-  ShieldAlert, 
-  Calendar, 
-  TrendingUp, 
-  ShieldCheck,
-  Sparkles
-} from "lucide-react";
 import { ALL_GUIDES } from "@/components/guides/GuideLayout";
 
 export const metadata: Metadata = {
-  title: "Official Diversity Visa Knowledge & Guides Hub — dvphotocheck.tech",
-  description: "Comprehensive guides for U.S. Green Card Lottery applicants: photo specifications, how to apply, checking results, DS-260 guide, document checklist, consular interview, and scam warning.",
+  title: "Official Diversity Visa Knowledge & Guides Hub | dvphotocheck.tech",
+  description:
+    "Comprehensive guides for U.S. Green Card Lottery applicants: photo specifications, how to apply, checking results, DS-260 guide, document checklist, consular interview, and scam warning.",
   alternates: {
     canonical: "https://dvphotocheck.tech/guides",
   },
@@ -45,83 +33,75 @@ export default function GuidesHubIndexPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-16">
-        
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10">
         {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300 mb-3 border border-blue-200 dark:border-blue-800">
-            <BookOpen className="w-3.5 h-3.5" />
-            <span>Complete Legal &amp; Procedural Documentation</span>
-          </div>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 dark:text-white tracking-tight">
-            Diversity Visa Guides Hub
+        <header className="max-w-3xl pb-6 border-b border-[#ddd8ce] space-y-2.5">
+          <h1 className="font-editorial text-3xl sm:text-5xl text-[#0f172a] tracking-tight">
+            Diversity Visa Applicant Guides
           </h1>
-          <p className="mt-3 text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
-            Everything you need to know about the U.S. Green Card Lottery—from taking a 100% compliant photo to filing Form DS-260 and passing the consular interview.
+          <p className="text-sm sm:text-base text-[#334155] leading-relaxed">
+            Reference manuals covering biometric photo framing, free official entry rules, checking selection status in May, DS-260 filing, civil documents, Visa Bulletin cutoffs, and fraud protection.
           </p>
-        </div>
+        </header>
 
-        {/* 8-Card Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        {/* Ruled Guides Index */}
+        <div className="grid grid-cols-1 md:grid-cols-2 border-t border-l border-[#ddd8ce] bg-white">
           {ALL_GUIDES.map((guide, idx) => {
             const Icon = guide.icon;
             return (
               <Link
                 key={guide.slug}
                 href={`/guides/${guide.slug}`}
-                className="group relative flex flex-col justify-between p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl hover:border-blue-500/50 dark:hover:border-blue-500/50 transition-all duration-200"
+                className="group p-6 border-r border-b border-[#ddd8ce] hover:bg-[#f4f2ec]/70 transition-colors flex flex-col justify-between gap-4"
               >
-                <div>
-                  <div className="w-12 h-12 rounded-2xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center mb-5 group-hover:scale-110 group-hover:bg-blue-600 group-hover:text-white transition-all shadow-inner">
-                    <Icon className="w-6 h-6" />
+                <div className="space-y-2.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono text-xs font-bold text-[#475569]">
+                      GUIDE 0{idx + 1}
+                    </span>
+                    <Icon className="w-4 h-4 text-[#1d4ed8]" aria-hidden="true" />
                   </div>
-
-                  <span className="text-[10px] font-mono text-slate-400 block mb-1">
-                    GUIDE 0{idx + 1}
-                  </span>
-
-                  <h2 className="text-base font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors mb-2">
+                  <h2 className="text-lg font-bold text-[#0f172a] group-hover:text-[#1d4ed8] transition-colors">
                     {guide.title}
                   </h2>
-
-                  <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
+                  <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
                     {guide.desc}
                   </p>
                 </div>
 
-                <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-semibold text-blue-600 dark:text-blue-400">
-                  <span>Read Guide</span>
-                  <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
-                </div>
+                <span className="text-xs font-semibold text-[#1d4ed8] group-hover:underline">
+                  Read guide
+                </span>
               </Link>
             );
           })}
         </div>
 
-        {/* Bottom Banner */}
-        <div className="mt-16 p-8 rounded-3xl bg-gradient-to-r from-blue-950/60 to-slate-900 border border-blue-800/40 text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl">
-          <div className="space-y-1 text-center md:text-left">
-            <h3 className="text-lg font-bold">Ready to Prepare Your Biometric Photo?</h3>
-            <p className="text-xs sm:text-sm text-slate-300">
-              Run your photo through our client-side AI auto-align and 12-point validator before you submit on dvprogram.state.gov.
+        {/* Bottom Workbench Callout */}
+        <div className="p-6 sm:p-8 rounded-lg bg-[#f4f2ec] border border-[#ddd8ce] flex flex-col md:flex-row md:items-center justify-between gap-5">
+          <div className="space-y-1">
+            <h2 className="text-lg font-bold text-[#0f172a]">
+              Ready to verify your entry photograph?
+            </h2>
+            <p className="text-xs sm:text-sm text-[#334155]">
+              Align your portrait or run the 12-point biometric inspection locally before submitting on dvprogram.state.gov.
             </p>
           </div>
-          <div className="flex items-center gap-3 flex-shrink-0">
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
             <Link
               href="/crop"
-              className="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-blue-600 text-white hover:bg-blue-700 transition-colors shadow-md"
+              className="px-5 min-h-[44px] rounded-md text-xs sm:text-sm font-semibold bg-[#1d4ed8] text-white hover:bg-[#1e40af] transition-colors inline-flex items-center justify-center"
             >
-              Open AI Cropper
+              Open Crop Studio
             </Link>
             <Link
               href="/checker"
-              className="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 text-slate-200 hover:bg-slate-700 transition-colors border border-slate-700"
+              className="px-5 min-h-[44px] rounded-md text-xs sm:text-sm font-semibold bg-white text-[#0f172a] hover:bg-[#fcfbf9] transition-colors border border-[#7c8594] inline-flex items-center justify-center"
             >
-              Check Existing Photo
+              Run 12-Point Audit
             </Link>
           </div>
         </div>
-
       </div>
     </>
   );
