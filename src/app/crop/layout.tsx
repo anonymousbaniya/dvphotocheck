@@ -1,31 +1,32 @@
 import { buildRouteMetadata, buildWebAppGraphJsonLd } from "@/lib/seo/metadata";
 
 const ROUTE_DESCRIPTION =
-  "Client-side MediaPipe photo cropper for U.S. Diversity Visa photos. Levels head tilt, scales head height to 59.5%, sets a white #FFFFFF background, and exports 600x600 px JPEG under 240 KB.";
+  "Free browser-based DV photo cropper and 600×600 resize tool. Levels head tilt, fits head height to 59.5%, checks for eyeglasses, exports JPEG under 240 KB, and builds 4×6 print sheets.";
 
 export const metadata = buildRouteMetadata({
-  title: "Biometric DV Photo Cropper & 4x6 Print Studio",
+  title: "600×600 DV Photo Cropper & 4×6 Print Studio",
   description: ROUTE_DESCRIPTION,
   path: "/crop",
   keywords: [
     "dv lottery photo cropper",
-    "600x600 dv lottery photo tool",
+    "600x600 dv photo resize",
+    "dv photo under 240 kb",
     "green card photo resize",
     "dv photo 4x6 print sheet",
   ],
 });
 
 const jsonLd = buildWebAppGraphJsonLd({
-  name: "DVPhotoCheck Biometric Photo Cropper & Studio",
+  name: "DVPhotoCheck 600x600 DV Photo Cropper & Studio",
   description: ROUTE_DESCRIPTION,
   path: "/crop",
-  breadcrumbName: "Photo Cropper",
+  breadcrumbName: "Crop Studio",
   applicationCategory: "DesignApplication",
   featureList: [
-    "600x600 px JPEG export under 240 KB",
-    "MediaPipe facial landmark alignment",
+    "600x600 and 1200x1200 px JPEG export under 240 KB",
+    "MediaPipe facial landmark alignment and eyeglasses warning",
     "Head height 50% to 69% normalization",
-    "4x6 printable sheet generator",
+    "4x6 printable sheet and family ZIP packager",
   ],
 });
 

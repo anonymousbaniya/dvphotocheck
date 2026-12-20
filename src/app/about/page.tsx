@@ -4,7 +4,7 @@ import { ShieldCheck, Cpu, BookOpen, ExternalLink } from "lucide-react";
 import { buildRouteMetadata, buildBreadcrumbJsonLd, SITE_URL, SITE_NAME } from "@/lib/seo/metadata";
 
 const PAGE_DESCRIPTION =
-  "About DVPhotoCheck: an independent, browser-based U.S. Diversity Visa photo calibration, 12-point biometric compliance audit, and applicant preparation suite built against 22 C.F.R. § 42.33.";
+  "About DVPhotoCheck: an independent, browser-based U.S. Diversity Visa photo calibration, 13-point biometric compliance audit with eyeglasses detection, and applicant preparation suite built against 22 C.F.R. § 42.33.";
 
 export const metadata = buildRouteMetadata({
   title: "About DVPhotoCheck & Architecture",
@@ -46,8 +46,8 @@ export default function AboutPage() {
       />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10">
         <header className="space-y-3 border-b border-[#ddd8ce] pb-6">
-          <p className="font-mono text-xs font-bold uppercase tracking-wider text-[#1d4ed8]">
-            Technical Colophon & Scope
+          <p className="text-xs font-medium text-[#1b43a8]">
+            Technical colophon &amp; scope
           </p>
           <h1 className="font-editorial text-3xl sm:text-5xl text-[#0f172a] tracking-tight">
             About {SITE_NAME}

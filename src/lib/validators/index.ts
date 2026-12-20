@@ -2,7 +2,7 @@
  * Master Compliance Audit Runner
  * 
  * Orchestrates technical file signature analysis and MediaPipe biometric analysis,
- * producing a unified 12-point compliance audit report.
+ * producing a unified 13-point compliance audit report (including eyeglasses detection).
  */
 
 import { auditTechnicalRequirements } from './technical-validator';
@@ -12,6 +12,7 @@ import type { FullAuditReport, CheckStatus, ComplianceCheckResult } from './type
 export * from './types';
 export * from './technical-validator';
 export * from './biometric-validator';
+export * from './glasses-detector';
 
 export async function runFullPhotoAudit(
   file: File | Blob,
@@ -34,7 +35,7 @@ export async function runFullPhotoAudit(
     ...(biometricResult ? biometricResult.checks : []),
   ];
 
-  // Sort checks by ID CHK-01 .. CHK-12
+  // Sort checks by ID CHK-01 .. CHK-13
   allChecks.sort((a, b) => {
     const numA = parseInt(a.id.replace('CHK-', ''), 10) || 0;
     const numB = parseInt(b.id.replace('CHK-', ''), 10) || 0;

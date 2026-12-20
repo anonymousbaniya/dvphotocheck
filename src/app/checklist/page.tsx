@@ -372,7 +372,7 @@ export default function ChecklistPage() {
           const catItems = phaseItems.filter((i) => i.category === cat);
           return (
             <section key={cat} className="space-y-2.5">
-              <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-[#475569]">
+              <h2 className="text-xs font-semibold text-[#5c626e]">
                 {cat}
               </h2>
 

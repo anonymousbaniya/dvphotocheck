@@ -9,9 +9,11 @@
  * - CHK-09: Head Tilt & Pose (Roll, Pitch, Yaw <= ±8°)
  * - CHK-10: Background Plainness & Luminance (Luma >= 240, Variance <= 12)
  * - CHK-11: Facial Lighting Symmetry (Cheek luminance difference <= 25%)
+ * - CHK-13: Eyeglasses & Eye Obstruction (frames, wire rims, temple arms, tint, glare)
  */
 
 import { getFaceLandmarker } from '../vision/mediapipe-singleton';
+import { detectEyeglasses } from './glasses-detector';
 import { 
   HEAD_HEIGHT_MIN, 
   HEAD_HEIGHT_MAX, 
@@ -315,6 +317,15 @@ export async function auditBiometrics(image: HTMLImageElement): Promise<Biometri
         requirement: 'Cheek lighting diff ≤ 25%',
         details: 'Could not measure cheek lighting.',
       },
+      {
+        id: 'CHK-13',
+        name: 'Eyeglasses Check',
+        category: 'biometric',
+        status: 'WARNING',
+        value: 'Unverified',
+        requirement: 'No eyeglasses or tinted lenses',
+        details: 'Could not locate eye region to check for glasses. Ensure no eyeglasses are worn.',
+      },
     ];
 
     return {
@@ -335,6 +346,10 @@ export async function auditBiometrics(image: HTMLImageElement): Promise<Biometri
       backgroundAvgLuma: 0,
       backgroundRgbVariance: 0,
       backgroundAnomalies: [],
+      eyeglassesDetected: false,
+      eyeglassesConfidence: 0,
+      eyeglassesStatus: 'WARNING',
+      eyeglassesMessage: 'Could not locate eye region to check for eyeglasses.',
       checks: emptyChecks,
     };
   }
@@ -518,6 +533,25 @@ export async function auditBiometrics(image: HTMLImageElement): Promise<Biometri
     rawMetric: lightingSymmetry,
   });
 
+  // 7. CHK-13: Eyeglasses & Eye Obstruction
+  const glasses = detectEyeglasses(image, landmarks);
+  const glassesConfPct = Math.round(glasses.confidence * 100);
+  checks.push({
+    id: 'CHK-13',
+    name: 'Eyeglasses Check',
+    category: 'biometric',
+    status: glasses.status,
+    value:
+      glasses.status === 'FAIL'
+        ? `Detected (${glassesConfPct}% confidence)`
+        : glasses.status === 'WARNING'
+        ? `Possible frames/glare (${glassesConfPct}%)`
+        : `None detected (${glassesConfPct}%)`,
+    requirement: 'No eyeglasses or tinted lenses',
+    details: glasses.reason,
+    rawMetric: glasses.confidence,
+  });
+
   return {
     faceDetected: true,
     confidence: 0.98,
@@ -536,6 +570,10 @@ export async function auditBiometrics(image: HTMLImageElement): Promise<Biometri
     backgroundAvgLuma: avgLuma,
     backgroundRgbVariance: rgbVariance,
     backgroundAnomalies: anomalies,
+    eyeglassesDetected: glasses.detected,
+    eyeglassesConfidence: glasses.confidence,
+    eyeglassesStatus: glasses.status,
+    eyeglassesMessage: glasses.reason,
     checks,
   };
 }

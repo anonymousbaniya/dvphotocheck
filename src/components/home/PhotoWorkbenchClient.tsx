@@ -2,6 +2,7 @@
 
 import React, { useState, useRef, useEffect, useCallback } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
   Upload,
   Camera,
@@ -10,26 +11,33 @@ import {
   RotateCcw,
   Download,
   Printer,
-  Check,
+  AlertTriangle,
   X,
   RefreshCw,
 } from "lucide-react";
-import confetti from "canvas-confetti";
 import { convertToStandardImage, type NormalizedImageResult } from "@/lib/image/heic-converter";
 import { calculateAutoCrop } from "@/lib/image/auto-crop";
 import { applyBackgroundLightener } from "@/lib/image/bg-lightener";
 import { compressToDVSpec, generate4x6PrintSheet } from "@/lib/image/exporter";
-import { runFullPhotoAudit } from "@/lib/validators";
+import { auditTechnicalRequirements, runFullPhotoAudit } from "@/lib/validators";
 import type { FullAuditReport } from "@/lib/validators/types";
 import { CameraCapture } from "@/components/tools/CameraCapture";
+
+const SAMPLE_PHOTOS = [
+  { label: "Glasses sample", path: "/images/reference/ref_eyeglasses.jpg" },
+  { label: "Tilted sample", path: "/images/reference/ref_tilted_head.jpg" },
+  { label: "Compliant sample", path: "/images/reference/ref_compliant.jpg" },
+];
 
 export function PhotoWorkbenchClient() {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   const [imageResult, setImageResult] = useState<NormalizedImageResult | null>(null);
+  const [stageMessage, setStageMessage] = useState<string | null>(null);
   const [isProcessing, setIsProcessing] = useState(false);
   const [isCameraOpen, setIsCameraOpen] = useState(false);
+  const [isDragActive, setIsDragActive] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   const [zoom, setZoom] = useState(1.0);
@@ -45,7 +53,6 @@ export function PhotoWorkbenchClient() {
 
   const [auditReport, setAuditReport] = useState<FullAuditReport | null>(null);
   const [isAuditing, setIsAuditing] = useState(false);
-  const [auditTargetLabel, setAuditTargetLabel] = useState<"raw" | "calibrated">("raw");
 
   const isDraggingRef = useRef(false);
   const dragStartRef = useRef<{ x: number; y: number }>({ x: 0, y: 0 });
@@ -85,6 +92,7 @@ export function PhotoWorkbenchClient() {
     async (img: HTMLImageElement, rotDeg: number, z: number, px: number, py: number, cleanBg: boolean) => {
       const genId = ++auditGenerationRef.current;
       setIsAuditing(true);
+      setStageMessage("Checking file specs...");
       try {
         const exportCanvas = buildCalibratedCanvas(img, rotDeg, z, px, py, cleanBg);
         if (!exportCanvas) return;
@@ -98,16 +106,39 @@ export function PhotoWorkbenchClient() {
             temp.onerror = () => reject(new Error("Failed to read calibrated canvas"));
             temp.src = objectUrl;
           });
+
+          // Show instant technical results while MediaPipe landmarking runs
+          const quickTech = await auditTechnicalRequirements(compressed.blob, calibratedImg);
+          if (auditGenerationRef.current === genId) {
+            setAuditReport({
+              overallStatus: quickTech.checks.some((c) => c.status === "FAIL")
+                ? "FAIL"
+                : quickTech.checks.some((c) => c.status === "WARNING")
+                ? "WARNING"
+                : "PASS",
+              passCount: quickTech.checks.filter((c) => c.status === "PASS").length,
+              warningCount: quickTech.checks.filter((c) => c.status === "WARNING").length,
+              failCount: quickTech.checks.filter((c) => c.status === "FAIL").length,
+              technical: quickTech,
+              allChecks: quickTech.checks,
+              timestamp: new Date().toISOString(),
+            });
+            setStageMessage("Scanning face & glasses...");
+          }
+
           const report = await runFullPhotoAudit(compressed.blob, calibratedImg);
           if (auditGenerationRef.current === genId) {
             setAuditReport(report);
-            setAuditTargetLabel("calibrated");
+            setStageMessage(null);
           }
         } finally {
           URL.revokeObjectURL(objectUrl);
         }
       } catch (e) {
         console.warn("[Live Audit] Failed:", e);
+        if (auditGenerationRef.current === genId) {
+          setStageMessage(null);
+        }
       } finally {
         if (auditGenerationRef.current === genId) {
           setIsAuditing(false);
@@ -120,6 +151,7 @@ export function PhotoWorkbenchClient() {
   const handleProcessFile = useCallback(
     async (file: File | Blob) => {
       setIsProcessing(true);
+      setStageMessage("Reading image...");
       setErrorMessage(null);
       setExportMessage(null);
 
@@ -137,30 +169,32 @@ export function PhotoWorkbenchClient() {
         setTiltRotation(0);
         setPanX(initPanX);
         setPanY(initPanY);
-        setAuditTargetLabel("calibrated");
+        setIsProcessing(false);
 
         await evaluateCalibratedOutput(normalized.image, 0, initialScale, initPanX, initPanY, enableBgLightener);
       } catch (err: unknown) {
         console.error("[Ingestion Error]", err);
-        const msg = err instanceof Error ? err.message : "Failed to load image. Please choose a valid JPEG, PNG, WebP, or HEIC photo.";
+        const msg = err instanceof Error ? err.message : "Failed to load image. Choose a valid JPEG, PNG, WebP, or HEIC photo.";
         setErrorMessage(msg);
-      } finally {
+        setStageMessage(null);
         setIsProcessing(false);
       }
     },
     [enableBgLightener, evaluateCalibratedOutput]
   );
 
-  const handleLoadSample = async () => {
+  const handleLoadSample = async (path: string) => {
     setIsProcessing(true);
+    setStageMessage("Loading specimen...");
     setErrorMessage(null);
     try {
-      const response = await fetch("/images/reference/ref_tilted_head.jpg");
+      const response = await fetch(path);
       if (!response.ok) throw new Error("Sample photo unavailable");
       const blob = await response.blob();
       await handleProcessFile(blob);
     } catch {
-      setErrorMessage("Could not load sample portrait. Please choose a photo from your device.");
+      setErrorMessage("Could not load specimen photo. Choose an image from your device instead.");
+      setStageMessage(null);
       setIsProcessing(false);
     }
   };
@@ -188,13 +222,7 @@ export function PhotoWorkbenchClient() {
           result.panY,
           enableBgLightener
         );
-
-        confetti({
-          particleCount: 28,
-          spread: 45,
-          origin: { y: 0.65 },
-          colors: ["#1D4ED8", "#059669"],
-        });
+        setExportMessage("Head height and eye level aligned to target framing");
       } else {
         setErrorMessage("No face detected automatically. Adjust zoom, tilt, and pan manually inside the eye band.");
       }
@@ -233,21 +261,21 @@ export function PhotoWorkbenchClient() {
 
     if (showOval) {
       ctx.save();
-      ctx.fillStyle = "rgba(6, 182, 212, 0.12)";
+      ctx.fillStyle = "rgba(27, 67, 168, 0.08)";
       ctx.fillRect(0, 186, 600, 78);
-      ctx.strokeStyle = "rgba(6, 182, 212, 0.8)";
+      ctx.strokeStyle = "rgba(27, 67, 168, 0.72)";
       ctx.lineWidth = 1.5;
-      ctx.setLineDash([4, 4]);
+      ctx.setLineDash([5, 4]);
       ctx.strokeRect(0, 186, 600, 78);
 
-      ctx.strokeStyle = "rgba(15, 23, 42, 0.3)";
+      ctx.strokeStyle = "rgba(20, 23, 29, 0.28)";
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.moveTo(300, 0);
       ctx.lineTo(300, 600);
       ctx.stroke();
 
-      ctx.strokeStyle = "rgba(29, 78, 216, 0.85)";
+      ctx.strokeStyle = "rgba(27, 67, 168, 0.88)";
       ctx.lineWidth = 2;
       ctx.setLineDash([6, 4]);
       ctx.beginPath();
@@ -255,13 +283,11 @@ export function PhotoWorkbenchClient() {
       ctx.stroke();
 
       ctx.setLineDash([]);
-      ctx.fillStyle = "#0369a1";
-      ctx.font = "bold 12px system-ui, sans-serif";
-      ctx.fillText("EYE LEVEL (56% - 69%)", 14, 230);
-
-      ctx.fillStyle = "#1d4ed8";
-      ctx.fillText("HEAD TOP (MAX 69%)", 14, 130);
-      ctx.fillText("CHIN (MIN 50%)", 14, 422);
+      ctx.fillStyle = "#1b43a8";
+      ctx.font = "500 12px system-ui, sans-serif";
+      ctx.fillText("Eye band 56% to 69%", 14, 229);
+      ctx.fillText("Crown max 69%", 14, 130);
+      ctx.fillText("Chin min 50%", 14, 422);
       ctx.restore();
     }
   }, [imageResult, totalRotation, panX, panY, zoom, enableBgLightener, showOval]);
@@ -335,7 +361,7 @@ export function PhotoWorkbenchClient() {
       document.body.removeChild(link);
       URL.revokeObjectURL(url);
 
-      setExportMessage(`Exported dv_lottery_photo_600x600.jpg (${compressed.sizeKb} KB, under 240 KB limit).`);
+      setExportMessage(`Saved dv_lottery_photo_600x600.jpg (${compressed.sizeKb} KB, under 240 KB limit)`);
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : "Unknown export error";
       setErrorMessage("Export failed: " + msg);
@@ -369,7 +395,7 @@ export function PhotoWorkbenchClient() {
       document.body.removeChild(link);
       URL.revokeObjectURL(url);
 
-      setExportMessage("Exported dv_photo_4x6_print_sheet.jpg (6 photos at 300 DPI).");
+      setExportMessage("Saved dv_photo_4x6_print_sheet.jpg (6 photos at 300 DPI)");
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : "Print sheet error";
       setErrorMessage("Failed to create print sheet: " + msg);
@@ -383,6 +409,7 @@ export function PhotoWorkbenchClient() {
     setAuditReport(null);
     setExportMessage(null);
     setErrorMessage(null);
+    setStageMessage(null);
     setBaseRotation(0);
     setTiltRotation(0);
     if (fileInputRef.current) {
@@ -392,15 +419,16 @@ export function PhotoWorkbenchClient() {
 
   const handleDrop = (e: React.DragEvent) => {
     e.preventDefault();
+    setIsDragActive(false);
     if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
       handleProcessFile(e.dataTransfer.files[0]);
     }
   };
 
-  const getDiagnosticStatus = (id: string): { status: "Pending" | "Pass" | "Fail" | "Warn"; value?: string } => {
-    if (!auditReport) return { status: "Pending" };
+  const getDiagnosticStatus = (id: string): { status: "Ready" | "Pass" | "Fail" | "Warn" | "Scanning"; value?: string } => {
+    if (!auditReport) return { status: isAuditing ? "Scanning" : "Ready" };
     const check = auditReport.allChecks.find((c) => c.id === id);
-    if (!check) return { status: "Pending" };
+    if (!check) return { status: isAuditing ? "Scanning" : "Ready" };
     if (check.status === "PASS") return { status: "Pass", value: check.value };
     if (check.status === "WARNING") return { status: "Warn", value: check.value };
     return { status: "Fail", value: check.value };
@@ -408,62 +436,61 @@ export function PhotoWorkbenchClient() {
 
   const diagnosticItems = [
     {
-      label: "Dimensions & Aspect Ratio",
-      rule: "1:1 square, 600×600 px to 1200×1200 px",
-      state: getDiagnosticStatus("CHK-03"),
+      label: "Eyeglasses & lenses",
+      rule: "No prescription glasses, frames, tint, or glare",
+      state: getDiagnosticStatus("CHK-13"),
     },
     {
-      label: "File Size Limit",
-      rule: "JPEG file at or under 240 KB (245,760 B)",
-      state: getDiagnosticStatus("CHK-02"),
-    },
-    {
-      label: "File Format Signature",
-      rule: "Standard baseline JPEG (FF D8 FF)",
-      state: getDiagnosticStatus("CHK-01"),
-    },
-    {
-      label: "Color Depth (24-bit sRGB)",
-      rule: "Full color portrait; grayscale rejected",
-      state: getDiagnosticStatus("CHK-05"),
-    },
-    {
-      label: "Background Uniformity",
-      rule: "Plain white or off-white without shadows",
-      state: getDiagnosticStatus("CHK-10"),
-    },
-    {
-      label: "Head & Eye Alignment",
+      label: "Head & eye alignment",
       rule: "Head 50% to 69%; eyes 56% to 69% from bottom",
       state: getDiagnosticStatus("CHK-06"),
     },
+    {
+      label: "Background uniformity",
+      rule: "Plain white or off-white without wall shadows",
+      state: getDiagnosticStatus("CHK-10"),
+    },
+    {
+      label: "Dimensions & ratio",
+      rule: "Square 1:1, 600×600 to 1200×1200 px",
+      state: getDiagnosticStatus("CHK-03"),
+    },
+    {
+      label: "File size limit",
+      rule: "Baseline JPEG at or under 240 KB",
+      state: getDiagnosticStatus("CHK-02"),
+    },
+    {
+      label: "File format signature",
+      rule: "Genuine JPEG header (FF D8 FF)",
+      state: getDiagnosticStatus("CHK-01"),
+    },
+    {
+      label: "Color depth",
+      rule: "24-bit sRGB color; grayscale rejected",
+      state: getDiagnosticStatus("CHK-05"),
+    },
   ];
 
-  const renderStatusStamp = (status: "Pending" | "Pass" | "Fail" | "Warn") => {
-    if (status === "Pass") {
-      return (
-        <span className="font-mono text-[11px] font-bold px-2 py-0.5 rounded-sm bg-[#ecfdf5] text-[#065f46] border border-[#a7f3d0] shrink-0">
-          PASS
-        </span>
-      );
-    }
-    if (status === "Fail") {
-      return (
-        <span className="font-mono text-[11px] font-bold px-2 py-0.5 rounded-sm bg-[#fff1f2] text-[#9f1239] border border-[#fecdd3] shrink-0">
-          FAIL
-        </span>
-      );
-    }
-    if (status === "Warn") {
-      return (
-        <span className="font-mono text-[11px] font-bold px-2 py-0.5 rounded-sm bg-[#fffbeb] text-[#92400e] border border-[#fde68a] shrink-0">
-          WARN
-        </span>
-      );
-    }
+  const eyeglassesAlert =
+    auditReport?.biometric?.eyeglassesDetected
+      ? {
+          isFail: auditReport.biometric.eyeglassesStatus === "FAIL",
+          message: auditReport.biometric.eyeglassesMessage || "Eyeglasses detected. Remove all glasses before submitting.",
+        }
+      : null;
+
+  const renderStatusStamp = (status: "Ready" | "Pass" | "Fail" | "Warn" | "Scanning") => {
+    const styles = {
+      Pass: "bg-[#eaf6f1] text-[#0d5d43] border-[#b6dfce]",
+      Fail: "bg-[#fceef1] text-[#931a35] border-[#edc2cc]",
+      Warn: "bg-[#fef5e6] text-[#8a4808] border-[#f0d5a2]",
+      Scanning: "bg-[#ecf1fb] text-[#1b43a8] border-[#c4d4f4]",
+      Ready: "bg-[#ede9df] text-[#3d434e] border-[#dfdbd0]",
+    };
     return (
-      <span className="font-mono text-[11px] font-medium px-2 py-0.5 rounded-sm bg-[#f4f2ec] text-[#475569] border border-[#ddd8ce] shrink-0">
-        READY
+      <span className={`font-mono text-xs font-medium px-2 py-0.5 rounded border shrink-0 tabular-nums ${styles[status]}`}>
+        {status}
       </span>
     );
   };
@@ -473,184 +500,233 @@ export function PhotoWorkbenchClient() {
       {errorMessage && (
         <div
           role="alert"
-          className="p-4 rounded-md bg-[#fffbeb] border border-[#fde68a] text-[#92400e] text-sm flex items-center justify-between gap-3"
+          className="p-4 rounded-lg bg-[#fef5e6] border border-[#f0d5a2] text-[#8a4808] text-sm flex items-center justify-between gap-3"
         >
           <span>{errorMessage}</span>
           <button
             type="button"
             onClick={() => setErrorMessage(null)}
             aria-label="Dismiss alert"
-            className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] -my-2 -mr-2 text-[#92400e] hover:bg-[#fef3c7] rounded-md transition-colors"
+            className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] -my-2 -mr-2 text-[#8a4808] hover:bg-[#fdecc8] rounded-md transition-colors"
           >
-            <X className="w-4 h-4" aria-hidden="true" />
+            <X className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
           </button>
+        </div>
+      )}
+
+      {eyeglassesAlert && (
+        <div
+          role="alert"
+          className={`p-4 rounded-lg border flex items-start gap-3 text-sm ${
+            eyeglassesAlert.isFail
+              ? "bg-[#fceef1] border-[#edc2cc] text-[#931a35]"
+              : "bg-[#fef5e6] border-[#f0d5a2] text-[#8a4808]"
+          }`}
+        >
+          <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" strokeWidth={1.5} aria-hidden="true" />
+          <div className="space-y-0.5">
+            <p className="font-semibold">
+              {eyeglassesAlert.isFail ? "Eyeglasses detected: photo will be rejected" : "Possible eyeglasses or lens glare detected"}
+            </p>
+            <p className="text-xs leading-relaxed">
+              {eyeglassesAlert.message}
+            </p>
+          </div>
         </div>
       )}
 
       <section
         aria-label="Photo calibration workbench"
-        className="grid grid-cols-1 lg:grid-cols-12 border border-[#ddd8ce] rounded-lg bg-white overflow-hidden"
+        onDrop={handleDrop}
+        onDragOver={(e) => {
+          e.preventDefault();
+          setIsDragActive(true);
+        }}
+        onDragLeave={() => setIsDragActive(false)}
+        className={`grid grid-cols-1 lg:grid-cols-12 border rounded-xl bg-white overflow-hidden transition-colors ease-optical duration-150 ${
+          isDragActive ? "border-[#1b43a8]" : "border-[#dfdbd0]"
+        }`}
       >
+        <input
+          id="home-photo-input"
+          type="file"
+          ref={fileInputRef}
+          onChange={(e) => {
+            if (e.target.files && e.target.files.length > 0) {
+              handleProcessFile(e.target.files[0]);
+            }
+          }}
+          accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif"
+          className="sr-only"
+        />
+
+        {/* Left: Optical Proof Sheet & Live Workbench */}
         <div className="lg:col-span-7 flex flex-col">
-          <div className="px-4 sm:px-6 py-3.5 bg-[#f4f2ec] border-b border-[#ddd8ce] flex items-center justify-between gap-3">
-            <h2 className="text-sm font-bold text-[#0f172a] tracking-tight">
-              Photo Calibration Workbench
+          <div className="px-4 sm:px-6 h-12 bg-[#ede9df]/70 border-b border-[#dfdbd0] flex items-center justify-between gap-3">
+            <h2 className="text-sm font-medium text-[#14171d]">
+              {imageResult ? "Live crop calibration" : "Optical proof sheet"}
             </h2>
-            <span className="font-mono text-xs px-2.5 py-1 rounded-sm bg-white text-[#334155] border border-[#ddd8ce]">
-              {isProcessing
-                ? "Decoding..."
+            <span className="font-mono text-xs text-[#3d434e] tabular-nums">
+              {stageMessage
+                ? stageMessage
                 : imageResult
-                ? `${imageResult.width}×${imageResult.height} loaded`
-                : "Awaiting photo"}
+                ? `${imageResult.width}×${imageResult.height} px loaded`
+                : "Specimen preview"}
             </span>
           </div>
 
-          <div className="p-4 sm:p-6 flex-1 flex flex-col justify-between space-y-5">
+          <div className="p-4 sm:p-6 flex-1 flex flex-col justify-between gap-5">
             {!imageResult ? (
-              <div
-                onDrop={handleDrop}
-                onDragOver={(e) => e.preventDefault()}
-                className="relative border border-dashed border-[#7c8594] rounded-md p-6 sm:p-12 text-center bg-[#fcfbf9] flex flex-col items-center justify-center min-h-[380px]"
-              >
-                <span aria-hidden="true" className="absolute top-3 left-3 w-3 h-3 border-t-2 border-l-2 border-[#0f172a]/35" />
-                <span aria-hidden="true" className="absolute top-3 right-3 w-3 h-3 border-t-2 border-r-2 border-[#0f172a]/35" />
-                <span aria-hidden="true" className="absolute bottom-3 left-3 w-3 h-3 border-b-2 border-l-2 border-[#0f172a]/35" />
-                <span aria-hidden="true" className="absolute bottom-3 right-3 w-3 h-3 border-b-2 border-r-2 border-[#0f172a]/35" />
-
-                <input
-                  id="home-photo-input"
-                  type="file"
-                  ref={fileInputRef}
-                  onChange={(e) => {
-                    if (e.target.files && e.target.files.length > 0) {
-                      handleProcessFile(e.target.files[0]);
-                    }
-                  }}
-                  accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif"
-                  className="sr-only"
-                />
-
-                {isProcessing ? (
-                  <div className="space-y-2 py-6" role="status">
-                    <p className="text-base font-semibold text-[#0f172a]">
-                      Reading photo into browser memory...
-                    </p>
-                    <p className="text-xs text-[#475569]">
-                      Processing runs locally on your device.
-                    </p>
+              <>
+                {/* Optical darkroom proof sheet displaying real specimen */}
+                <div className="relative rounded-lg bg-[#14171d] p-4 sm:p-6 flex flex-col items-center justify-center gap-4">
+                  <div className="relative w-full max-w-[300px] sm:max-w-[320px] aspect-square rounded overflow-hidden bg-white">
+                    <Image
+                      src="/images/reference/ref_compliant.jpg"
+                      alt="Sample compliant DV Lottery portrait aligned inside 600x600 calibration reticle"
+                      width={320}
+                      height={320}
+                      priority
+                      className="w-full h-full object-cover object-center"
+                    />
+                    {/* Calibrated eye band & oval reticle */}
+                    <svg
+                      className="absolute inset-0 w-full h-full pointer-events-none"
+                      viewBox="0 0 600 600"
+                      aria-hidden="true"
+                    >
+                      <rect
+                        x="0"
+                        y="186"
+                        width="600"
+                        height="78"
+                        fill="#1b43a8"
+                        fillOpacity="0.10"
+                      />
+                      <line x1="0" y1="186" x2="600" y2="186" stroke="#1b43a8" strokeWidth="1.5" strokeDasharray="6 4" strokeOpacity="0.7" />
+                      <line x1="0" y1="264" x2="600" y2="264" stroke="#1b43a8" strokeWidth="1.5" strokeDasharray="6 4" strokeOpacity="0.7" />
+                      <line x1="300" y1="0" x2="300" y2="600" stroke="#14171d" strokeWidth="1" strokeOpacity="0.22" />
+                      <ellipse
+                        cx="300"
+                        cy="265"
+                        rx="124"
+                        ry="168"
+                        fill="none"
+                        stroke="#1b43a8"
+                        strokeWidth="2"
+                        strokeDasharray="8 6"
+                      />
+                      {/* Corner L-tick reticles */}
+                      <path d="M22 46V22H46" fill="none" stroke="#14171d" strokeWidth="2.5" strokeOpacity="0.7" />
+                      <path d="M554 22H578V46" fill="none" stroke="#14171d" strokeWidth="2.5" strokeOpacity="0.7" />
+                      <path d="M22 554V578H46" fill="none" stroke="#14171d" strokeWidth="2.5" strokeOpacity="0.7" />
+                      <path d="M554 578H578V554" fill="none" stroke="#14171d" strokeWidth="2.5" strokeOpacity="0.7" />
+                    </svg>
                   </div>
-                ) : (
-                  <>
-                    <div className="w-12 h-12 rounded-md border border-[#ddd8ce] bg-white text-[#1d4ed8] flex items-center justify-center mb-4">
-                      <Upload className="w-5 h-5" aria-hidden="true" />
-                    </div>
 
-                    <h3 className="text-lg sm:text-xl font-bold text-[#0f172a] mb-1.5">
-                      Drop a portrait here or choose from your device
-                    </h3>
-                    <p className="text-xs sm:text-sm text-[#475569] mb-6 max-w-md">
-                      Accepts JPEG, PNG, WebP, or Apple HEIC. Exports a clean 600×600 px JPEG under 240 KB.
-                    </p>
+                  <div className="w-full max-w-[320px] flex items-center justify-between text-xs font-mono text-[#d4d8e0] tabular-nums">
+                    <span>Head 59.5%</span>
+                    <span>Eyes 62.5%</span>
+                    <span>0.0° tilt</span>
+                  </div>
+                </div>
 
-                    <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 w-full sm:w-auto">
-                      <button
-                        type="button"
-                        onClick={() => fileInputRef.current?.click()}
-                        className="inline-flex items-center justify-center gap-2 px-6 min-h-[44px] rounded-md bg-[#1d4ed8] hover:bg-[#1e40af] text-white text-sm font-semibold transition-colors"
-                      >
-                        <Upload className="w-4 h-4" aria-hidden="true" />
-                        <span>Choose Photo</span>
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={() => setIsCameraOpen(true)}
-                        className="inline-flex items-center justify-center gap-2 px-5 min-h-[44px] rounded-md border border-[#7c8594] bg-white text-[#0f172a] text-sm font-semibold hover:bg-[#f4f2ec] transition-colors"
-                      >
-                        <Camera className="w-4 h-4 text-[#475569]" aria-hidden="true" />
-                        <span>Use Camera</span>
-                      </button>
-                    </div>
+                {/* Action controls right below viewfinder */}
+                <div className="space-y-4">
+                  <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                    <button
+                      type="button"
+                      onClick={() => fileInputRef.current?.click()}
+                      disabled={isProcessing}
+                      className="sm:flex-1 inline-flex items-center justify-center gap-2 px-5 min-h-[44px] rounded-md bg-[#1b43a8] hover:bg-[#16368a] text-white text-sm font-medium transition-colors ease-optical duration-150 disabled:opacity-60"
+                    >
+                      <Upload className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
+                      <span>{isProcessing ? "Reading photo..." : "Choose photo to check"}</span>
+                    </button>
 
                     <button
                       type="button"
-                      onClick={handleLoadSample}
-                      className="mt-4 inline-flex items-center justify-center px-3 min-h-[44px] text-xs font-semibold text-[#1d4ed8] hover:underline"
+                      onClick={() => setIsCameraOpen(true)}
+                      disabled={isProcessing}
+                      className="inline-flex items-center justify-center gap-2 px-5 min-h-[44px] rounded-md border border-[#848a94] bg-white text-[#14171d] text-sm font-medium hover:bg-[#ede9df] transition-colors ease-optical duration-150 disabled:opacity-60"
                     >
-                      Load sample portrait to test alignment
+                      <Camera className="w-4 h-4 text-[#3d434e]" strokeWidth={1.5} aria-hidden="true" />
+                      <span>Use camera</span>
                     </button>
+                  </div>
 
-                    <div className="mt-6 pt-5 border-t border-[#ddd8ce] w-full max-w-md flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 text-xs text-[#334155]">
-                      <span className="inline-flex items-center gap-1.5">
-                        <Check className="w-3.5 h-3.5 text-[#059669]" aria-hidden="true" />
-                        <span>Neutral expression</span>
-                      </span>
-                      <span className="inline-flex items-center gap-1.5">
-                        <Check className="w-3.5 h-3.5 text-[#059669]" aria-hidden="true" />
-                        <span>Plain white wall</span>
-                      </span>
-                      <span className="inline-flex items-center gap-1.5">
-                        <Check className="w-3.5 h-3.5 text-[#059669]" aria-hidden="true" />
-                        <span>No glasses</span>
-                      </span>
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#dfdbd0] text-xs text-[#5c626e]">
+                    <span>Drop JPEG, PNG, WebP, or HEIC anywhere here, or test:</span>
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      {SAMPLE_PHOTOS.map((sample) => (
+                        <button
+                          key={sample.path}
+                          type="button"
+                          onClick={() => handleLoadSample(sample.path)}
+                          disabled={isProcessing}
+                          className="px-2.5 min-h-[32px] rounded border border-[#dfdbd0] bg-[#f6f3ec] hover:bg-[#ede9df] hover:border-[#848a94] text-[#14171d] font-medium transition-colors ease-optical duration-150 disabled:opacity-50"
+                        >
+                          {sample.label}
+                        </button>
+                      ))}
                     </div>
-                  </>
-                )}
-              </div>
+                  </div>
+                </div>
+              </>
             ) : (
-              <div className="space-y-5">
-                <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#ddd8ce]">
+              <div className="space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#dfdbd0]">
                   <div className="flex flex-wrap items-center gap-2">
                     <button
                       type="button"
                       onClick={handleAutoAlign}
                       disabled={isAutoAligning}
-                      className="inline-flex items-center gap-2 px-4 min-h-[44px] rounded-md bg-[#1d4ed8] hover:bg-[#1e40af] text-white text-xs sm:text-sm font-semibold transition-colors disabled:opacity-60"
+                      className="inline-flex items-center gap-2 px-4 min-h-[44px] rounded-md bg-[#1b43a8] hover:bg-[#16368a] text-white text-sm font-medium transition-colors ease-optical duration-150 disabled:opacity-60"
                     >
-                      <Crosshair className="w-4 h-4" aria-hidden="true" />
-                      <span>{isAutoAligning ? "Aligning..." : "Auto-Align"}</span>
+                      <Crosshair className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
+                      <span>{isAutoAligning ? "Aligning..." : "Auto-align"}</span>
                     </button>
 
                     <button
                       type="button"
                       aria-pressed={showOval}
                       onClick={() => setShowOval(!showOval)}
-                      className={`px-3.5 min-h-[44px] rounded-md text-xs sm:text-sm font-medium border transition-colors ${
+                      className={`px-3.5 min-h-[44px] rounded-md text-sm font-medium border transition-colors ease-optical duration-150 ${
                         showOval
-                          ? "bg-[#eff6ff] text-[#1d4ed8] border-[#93c5fd]"
-                          : "bg-white border-[#7c8594] text-[#334155] hover:bg-[#f4f2ec]"
+                          ? "bg-[#ecf1fb] text-[#1b43a8] border-[#9bb4e8]"
+                          : "bg-white border-[#848a94] text-[#3d434e] hover:bg-[#ede9df]"
                       }`}
                     >
-                      Oval {showOval ? "On" : "Off"}
+                      Oval {showOval ? "on" : "off"}
                     </button>
 
                     <button
                       type="button"
                       aria-pressed={enableBgLightener}
                       onClick={() => setEnableBgLightener(!enableBgLightener)}
-                      className={`px-3.5 min-h-[44px] rounded-md text-xs sm:text-sm font-medium border transition-colors ${
+                      className={`px-3.5 min-h-[44px] rounded-md text-sm font-medium border transition-colors ease-optical duration-150 ${
                         enableBgLightener
-                          ? "bg-[#ecfdf5] text-[#065f46] border-[#6ee7b7]"
-                          : "bg-white border-[#7c8594] text-[#334155] hover:bg-[#f4f2ec]"
+                          ? "bg-[#eaf6f1] text-[#0d5d43] border-[#b6dfce]"
+                          : "bg-white border-[#848a94] text-[#3d434e] hover:bg-[#ede9df]"
                       }`}
                       title="Whiten off-white wall shadows gently"
                     >
-                      Clean BG {enableBgLightener ? "On" : "Off"}
+                      Clean wall {enableBgLightener ? "on" : "off"}
                     </button>
                   </div>
 
                   <button
                     type="button"
                     onClick={handleReset}
-                    className="inline-flex items-center gap-1.5 px-3 min-h-[44px] rounded-md text-xs sm:text-sm font-medium text-[#334155] hover:text-[#0f172a] hover:bg-[#f4f2ec] transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3 min-h-[44px] rounded-md text-sm font-medium text-[#3d434e] hover:text-[#14171d] hover:bg-[#ede9df] transition-colors ease-optical duration-150"
                   >
-                    <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>Upload New</span>
+                    <RefreshCw className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
+                    <span>New photo</span>
                   </button>
                 </div>
 
-                <div className="bg-[#0f172a] p-4 sm:p-5 rounded-md flex flex-col items-center">
-                  <div className="relative w-full max-w-[380px] aspect-square border border-[#334155] bg-white overflow-hidden">
+                <div className="bg-[#14171d] p-4 sm:p-5 rounded-lg flex flex-col items-center">
+                  <div className="relative w-full max-w-[360px] aspect-square rounded overflow-hidden bg-white">
                     <canvas
                       ref={canvasRef}
                       onPointerDown={handlePointerDown}
@@ -660,24 +736,24 @@ export function PhotoWorkbenchClient() {
                       className="cursor-grab active:cursor-grabbing w-full h-full touch-none block"
                     />
                   </div>
-                  <div className="mt-2.5 w-full max-w-[380px] flex items-center justify-between text-[11px] font-mono text-[#cbd5e1]">
-                    <span>Drag canvas to pan</span>
-                    <span>600 × 600 PX TARGET</span>
+                  <div className="mt-2.5 w-full max-w-[360px] flex items-center justify-between text-xs font-mono text-[#d4d8e0] tabular-nums">
+                    <span>Drag image to pan</span>
+                    <span>600×600 px export</span>
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-md bg-[#f4f2ec] border border-[#ddd8ce] text-xs">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-lg bg-[#f6f3ec] border border-[#dfdbd0] text-xs">
                   <div className="space-y-2">
-                    <div className="flex items-center justify-between font-medium text-[#0f172a]">
+                    <div className="flex items-center justify-between font-medium text-[#14171d]">
                       <label htmlFor="home-zoom-slider">
-                        Zoom: <span className="font-mono">{Math.round(zoom * 100)}%</span>
+                        Zoom <span className="font-mono tabular-nums text-[#3d434e]">{Math.round(zoom * 100)}%</span>
                       </label>
                       <button
                         type="button"
                         onClick={() => setZoom(1.0)}
-                        className="text-[#1d4ed8] font-semibold hover:underline min-h-[32px] px-1"
+                        className="text-[#1b43a8] font-medium hover:underline min-h-[32px] px-1"
                       >
-                        100%
+                        Reset
                       </button>
                     </div>
                     <input
@@ -688,14 +764,14 @@ export function PhotoWorkbenchClient() {
                       step="0.01"
                       value={Math.min(2.5, Math.max(0.1, zoom))}
                       onChange={(e) => setZoom(parseFloat(e.target.value))}
-                      className="w-full accent-[#1d4ed8] h-2"
+                      className="w-full accent-[#1b43a8] h-2"
                     />
                   </div>
 
                   <div className="space-y-2">
-                    <div className="flex items-center justify-between font-medium text-[#0f172a]">
+                    <div className="flex items-center justify-between font-medium text-[#14171d]">
                       <label htmlFor="home-tilt-slider">
-                        Tilt: <span className="font-mono">{totalRotation.toFixed(1)}°</span>
+                        Tilt <span className="font-mono tabular-nums text-[#3d434e]">{totalRotation.toFixed(1)}°</span>
                       </label>
                       <button
                         type="button"
@@ -703,7 +779,7 @@ export function PhotoWorkbenchClient() {
                           setBaseRotation(0);
                           setTiltRotation(0);
                         }}
-                        className="text-[#1d4ed8] font-semibold hover:underline min-h-[32px] px-1"
+                        className="text-[#1b43a8] font-medium hover:underline min-h-[32px] px-1"
                       >
                         0°
                       </button>
@@ -713,9 +789,9 @@ export function PhotoWorkbenchClient() {
                         type="button"
                         onClick={() => setBaseRotation((r) => (r - 90) % 360)}
                         aria-label="Rotate 90 degrees left"
-                        className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-md border border-[#7c8594] bg-white text-[#0f172a] hover:bg-[#fcfbf9] transition-colors shrink-0"
+                        className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-md border border-[#848a94] bg-white text-[#14171d] hover:bg-[#ede9df] transition-colors shrink-0"
                       >
-                        <RotateCcw className="w-4 h-4" aria-hidden="true" />
+                        <RotateCcw className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
                       </button>
                       <input
                         id="home-tilt-slider"
@@ -725,15 +801,15 @@ export function PhotoWorkbenchClient() {
                         step="0.1"
                         value={Math.min(30, Math.max(-30, tiltRotation))}
                         onChange={(e) => setTiltRotation(parseFloat(e.target.value))}
-                        className="w-full accent-[#1d4ed8] h-2"
+                        className="w-full accent-[#1b43a8] h-2"
                       />
                       <button
                         type="button"
                         onClick={() => setBaseRotation((r) => (r + 90) % 360)}
                         aria-label="Rotate 90 degrees right"
-                        className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-md border border-[#7c8594] bg-white text-[#0f172a] hover:bg-[#fcfbf9] transition-colors shrink-0"
+                        className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-md border border-[#848a94] bg-white text-[#14171d] hover:bg-[#ede9df] transition-colors shrink-0"
                       >
-                        <RotateCw className="w-4 h-4" aria-hidden="true" />
+                        <RotateCw className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
                       </button>
                     </div>
                   </div>
@@ -744,9 +820,9 @@ export function PhotoWorkbenchClient() {
                     type="button"
                     onClick={handleDownloadPhoto}
                     disabled={isExporting}
-                    className="sm:flex-1 inline-flex items-center justify-center gap-2 px-5 min-h-[44px] rounded-md bg-[#1d4ed8] hover:bg-[#1e40af] text-white font-semibold text-sm transition-colors disabled:opacity-60"
+                    className="sm:flex-1 inline-flex items-center justify-center gap-2 px-5 min-h-[44px] rounded-md bg-[#1b43a8] hover:bg-[#16368a] text-white font-medium text-sm transition-colors ease-optical duration-150 disabled:opacity-60"
                   >
-                    <Download className="w-4 h-4" aria-hidden="true" />
+                    <Download className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
                     <span>{isExporting ? "Exporting..." : "Download 600×600 JPEG"}</span>
                   </button>
 
@@ -754,17 +830,17 @@ export function PhotoWorkbenchClient() {
                     type="button"
                     onClick={handleDownloadPrintSheet}
                     disabled={isExporting}
-                    className="inline-flex items-center justify-center gap-2 px-5 min-h-[44px] rounded-md border border-[#7c8594] bg-white text-[#0f172a] hover:bg-[#f4f2ec] font-semibold text-sm transition-colors disabled:opacity-60"
+                    className="inline-flex items-center justify-center gap-2 px-5 min-h-[44px] rounded-md border border-[#848a94] bg-white text-[#14171d] hover:bg-[#ede9df] font-medium text-sm transition-colors ease-optical duration-150 disabled:opacity-60"
                   >
-                    <Printer className="w-4 h-4 text-[#475569]" aria-hidden="true" />
-                    <span>4×6 Print Sheet</span>
+                    <Printer className="w-4 h-4 text-[#3d434e]" strokeWidth={1.5} aria-hidden="true" />
+                    <span>4×6 print sheet</span>
                   </button>
                 </div>
 
                 {exportMessage && (
                   <div
                     role="status"
-                    className="p-3 rounded-md bg-[#ecfdf5] text-[#065f46] text-xs font-medium border border-[#a7f3d0]"
+                    className="p-3 rounded-md bg-[#eaf6f1] text-[#0d5d43] text-xs font-medium border border-[#b6dfce]"
                   >
                     {exportMessage}
                   </div>
@@ -774,64 +850,65 @@ export function PhotoWorkbenchClient() {
           </div>
         </div>
 
-        <div className="lg:col-span-5 border-t lg:border-t-0 lg:border-l border-[#ddd8ce] flex flex-col justify-between bg-[#fcfbf9]">
+        {/* Right: Compliance Diagnostic Ledger */}
+        <div className="lg:col-span-5 border-t lg:border-t-0 lg:border-l border-[#dfdbd0] flex flex-col justify-between bg-[#fcfbf8]">
           <div>
-            <div className="px-4 sm:px-6 py-3.5 bg-[#f4f2ec] border-b border-[#ddd8ce] flex items-center justify-between gap-2">
-              <h2 className="text-sm font-bold text-[#0f172a] tracking-tight">
-                Compliance Diagnostic
+            <div className="px-4 sm:px-6 h-12 bg-[#ede9df]/70 border-b border-[#dfdbd0] flex items-center justify-between gap-2">
+              <h2 className="text-sm font-medium text-[#14171d]">
+                Compliance diagnostic
               </h2>
               <span
-                className={`font-mono text-[11px] font-bold px-2.5 py-1 rounded-sm border ${
+                className={`font-mono text-xs font-medium px-2 py-0.5 rounded border tabular-nums ${
                   !auditReport
-                    ? "bg-white text-[#475569] border-[#ddd8ce]"
+                    ? "bg-white text-[#3d434e] border-[#dfdbd0]"
                     : isAuditing
-                    ? "bg-[#eff6ff] text-[#1d4ed8] border-[#bfdbfe]"
+                    ? "bg-[#ecf1fb] text-[#1b43a8] border-[#c4d4f4]"
                     : auditReport.overallStatus === "PASS"
-                    ? "bg-[#ecfdf5] text-[#065f46] border-[#a7f3d0]"
+                    ? "bg-[#eaf6f1] text-[#0d5d43] border-[#b6dfce]"
                     : auditReport.overallStatus === "WARNING"
-                    ? "bg-[#fffbeb] text-[#92400e] border-[#fde68a]"
-                    : "bg-[#fff1f2] text-[#9f1239] border-[#fecdd3]"
+                    ? "bg-[#fef5e6] text-[#8a4808] border-[#f0d5a2]"
+                    : "bg-[#fceef1] text-[#931a35] border-[#edc2cc]"
                 }`}
               >
                 {!auditReport
-                  ? "NO PHOTO"
+                  ? "Ready"
                   : isAuditing
-                  ? "AUDITING..."
+                  ? "Scanning..."
                   : auditReport.overallStatus === "PASS"
-                  ? "ALL CHECKS PASSED"
+                  ? "Passed"
                   : auditReport.overallStatus === "WARNING"
-                  ? "WARNINGS FOUND"
-                  : "ISSUES FOUND"}
+                  ? "Warnings"
+                  : "Issues found"}
               </span>
             </div>
 
-            <div className="px-4 sm:px-6 py-3 border-b border-[#ddd8ce] text-xs text-[#475569] flex items-center justify-between gap-2">
+            <div className="px-4 sm:px-6 py-3 border-b border-[#dfdbd0] text-xs text-[#5c626e] flex items-center justify-between gap-2">
               <span>
-                {auditReport && auditTargetLabel === "calibrated"
-                  ? "Auditing live 600×600 calibrated output"
-                  : "Load a photo to inspect 6 core biometric and file checks."}
+                {auditReport
+                  ? "Live audit of calibrated 600×600 export"
+                  : "7 key checks shown; full report covers 13 checks"}
               </span>
-              <Link href="/checker" className="font-semibold text-[#1d4ed8] hover:underline shrink-0">
-                Full 12-Point Audit
+              <Link href="/checker" className="font-medium text-[#1b43a8] hover:underline shrink-0">
+                13-point audit
               </Link>
             </div>
 
-            <div className="divide-y divide-[#ddd8ce]">
+            <div className="divide-y divide-[#dfdbd0]">
               {diagnosticItems.map((item) => (
                 <div
                   key={item.label}
                   className="px-4 sm:px-6 py-3.5 flex items-start justify-between gap-3 bg-white"
                 >
                   <div className="min-w-0 space-y-0.5">
-                    <div className="text-sm font-semibold text-[#0f172a]">
+                    <div className="text-sm font-medium text-[#14171d]">
                       {item.label}
                     </div>
-                    <div className="text-xs text-[#475569]">
+                    <div className="text-xs text-[#5c626e]">
                       {item.rule}
                     </div>
                     {item.state.value && (
-                      <div className="font-mono text-[11px] text-[#334155] pt-0.5">
-                        Measured: {item.state.value}
+                      <div className="font-mono text-xs text-[#3d434e] pt-0.5 tabular-nums">
+                        {item.state.value}
                       </div>
                     )}
                   </div>
@@ -841,8 +918,8 @@ export function PhotoWorkbenchClient() {
             </div>
           </div>
 
-          <div className="p-4 sm:p-6 border-t border-[#ddd8ce] bg-[#f4f2ec] text-xs text-[#334155] leading-relaxed">
-            <strong className="text-[#0f172a]">How calibration works:</strong> Fit your portrait to the oval and eye band with Auto-Align or the sliders, then download the 600×600 JPEG. The diagnostic updates live against your export framing.
+          <div className="px-4 sm:px-6 py-4 border-t border-[#dfdbd0] bg-[#ede9df]/60 text-xs text-[#3d434e] leading-relaxed">
+            Zero bytes leave your device. Facial landmarks, eyeglasses detection, cropping, and 240 KB JPEG compression execute strictly inside browser memory.
           </div>
         </div>
       </section>

@@ -52,7 +52,7 @@ export function GuideLayout({
   title,
   subtitle,
   category,
-  lastUpdated = "2026/2027 Program Cycle",
+  lastUpdated = "22 C.F.R. § 42.33 Reference",
   toc,
   children,
 }: GuideLayoutProps) {
@@ -159,9 +159,9 @@ export function GuideLayout({
         {/* Sidebar */}
         <aside className="lg:col-span-4 space-y-5 lg:sticky lg:top-20">
           {toc.length > 0 && (
-            <nav aria-label="On this page" className="p-5 rounded-lg bg-white border border-[#ddd8ce] space-y-3">
-              <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-[#475569]">
-                On This Page
+            <nav aria-label="On this page" className="p-5 rounded-xl bg-white border border-[#dfdbd0] space-y-3">
+              <h2 className="text-xs font-semibold text-[#5c626e]">
+                On this page
               </h2>
               <ul className="space-y-1 text-xs sm:text-sm">
                 {toc.map((item) => (
@@ -179,41 +179,41 @@ export function GuideLayout({
           )}
 
           {/* High-Contrast Workbench Tools Box */}
-          <div className="p-5 rounded-lg bg-[#f4f2ec] border border-[#ddd8ce] space-y-3">
-            <h2 className="text-sm font-bold text-[#0f172a]">
-              Photo &amp; Vault Utilities
+          <div className="p-5 rounded-xl bg-[#ede9df]/70 border border-[#dfdbd0] space-y-3">
+            <h2 className="text-sm font-semibold text-[#14171d]">
+              Photo &amp; vault utilities
             </h2>
-            <p className="text-xs text-[#334155] leading-relaxed">
-              Calibrate your 600×600 px photograph, run the 12-point audit, or save your confirmation number locally.
+            <p className="text-xs text-[#3d434e] leading-relaxed">
+              Calibrate your 600×600 px photograph, run the 13-point audit with eyeglasses detection, or save your confirmation number locally.
             </p>
             <div className="space-y-2 pt-1">
               <Link
                 href="/crop"
-                className="w-full min-h-[44px] px-3 rounded-md bg-[#1d4ed8] hover:bg-[#1e40af] text-white font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors"
+                className="w-full min-h-[44px] px-3 rounded-md bg-[#1b43a8] hover:bg-[#16368a] text-white font-medium text-xs flex items-center justify-center gap-1.5 transition-colors"
               >
-                <Camera className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Open Crop Studio</span>
+                <Camera className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
+                <span>Open crop studio</span>
               </Link>
               <Link
                 href="/checker"
-                className="w-full min-h-[44px] px-3 rounded-md bg-white text-[#0f172a] hover:bg-[#fcfbf9] border border-[#7c8594] font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors"
+                className="w-full min-h-[44px] px-3 rounded-md bg-white text-[#14171d] hover:bg-[#f6f3ec] border border-[#848a94] font-medium text-xs flex items-center justify-center gap-1.5 transition-colors"
               >
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#059669]" aria-hidden="true" />
-                <span>12-Point Photo Audit</span>
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#0d5d43]" strokeWidth={1.5} aria-hidden="true" />
+                <span>13-point photo audit</span>
               </Link>
               <Link
                 href="/vault"
-                className="w-full min-h-[44px] px-3 rounded-md bg-white text-[#0f172a] hover:bg-[#fcfbf9] border border-[#7c8594] font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors"
+                className="w-full min-h-[44px] px-3 rounded-md bg-white text-[#14171d] hover:bg-[#f6f3ec] border border-[#848a94] font-medium text-xs flex items-center justify-center gap-1.5 transition-colors"
               >
-                <KeyRound className="w-3.5 h-3.5 text-[#1d4ed8]" aria-hidden="true" />
-                <span>Confirmation Vault</span>
+                <KeyRound className="w-3.5 h-3.5 text-[#1b43a8]" strokeWidth={1.5} aria-hidden="true" />
+                <span>Confirmation vault</span>
               </Link>
             </div>
           </div>
 
-          <div className="p-5 rounded-lg bg-white border border-[#ddd8ce] space-y-3">
-            <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-[#475569]">
-              All 8 Applicant Guides
+          <div className="p-5 rounded-xl bg-white border border-[#dfdbd0] space-y-3">
+            <h2 className="text-xs font-semibold text-[#5c626e]">
+              All 8 applicant guides
             </h2>
             <div className="space-y-1">
               {ALL_GUIDES.map((g) => {

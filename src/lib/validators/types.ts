@@ -60,6 +60,10 @@ export interface BiometricAuditResult {
   backgroundAvgLuma: number;
   backgroundRgbVariance: number;
   backgroundAnomalies: BackgroundAnomaly[];
+  eyeglassesDetected?: boolean;
+  eyeglassesConfidence?: number;
+  eyeglassesStatus?: CheckStatus;
+  eyeglassesMessage?: string;
   checks: ComplianceCheckResult[];
 }
 

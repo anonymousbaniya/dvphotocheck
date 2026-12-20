@@ -1,44 +1,34 @@
 # DESIGN.md — DVPhotoCheck (dvphotocheck.tech)
 
-## Identity & Character
-- **Product:** Privacy-first U.S. Diversity Visa (DV Lottery) biometric photo workbench, 12-point validator, and applicant toolkit.
-- **Visual Direction:** Archival Passport Bureau & Photo Lab. Inspired by physical consular specification forms, archival ledger stationery, and optical camera viewfinders.
-- **Motif:** Optical calibration reticles (corner crop ticks) paired with `1px` architectural hairlines and tabular measurement readouts.
-- **Dial Settings:** `Dial: ENERGY 2 / RHYTHM 2 / MOTION 1`
-  - **ENERGY 2:** Editorial serif headlines paired with purposeful interactive tools immediately above the fold.
-  - **RHYTHM 2:** Consistent archival ledger grammar across all routes with deliberate variation between tool workbenches, photographic specimen splits, specification tables, and compact lists.
-  - **MOTION 1:** Snappy state transitions and hover/focus feedback only; zero decorative loops, floating cards, or scroll-reveal fluff.
+## Direction (unslop)
+- **Product:** Free zero-upload browser workbench that checks, crops, and formats U.S. Diversity Visa (Green Card Lottery) photos to official 600×600 px / 240 KB specs, with automatic eyeglasses detection and applicant toolkit.
+- **Character:** Consular, exacting, calm, reassuring.
+- **World:** Archival passport photo studio and optical inspection desk: matte warm-ivory cotton stock (`#F6F3EC`), deep obsidian viewfinder housing (`#14171D`), subtle hairlines (`#DFDBD0`), and one ink-stamped Consular Cobalt (`#1B43A8`) accent.
+- **Moments:** (1) The live optical proof sheet in the homepage hero displaying a calibrated specimen portrait inside corner reticle ticks before upload and becoming the live crop canvas once a photo is loaded; (2) The side-by-side accepted vs. rejected specimen strip with crisp, text-free photographs.
+- **Signature:** Four optical corner L-tick reticles paired with hairline tabular measurement readouts (`tabular-nums`) and sentence-case status stamps.
 
 ## Color System (WCAG AA Verified)
-- **Surfaces:**
-  - Primary paper canvas: `#FCFBF9`
-  - Secondary archival surface: `#F4F2EC`
-  - Crisp inspection sheet: `#FFFFFF`
-  - Darkroom optical frame (photo canvas backdrop only): `#0F172A`
-- **Ink:**
-  - Primary ink: `#0F172A` (17.26:1 on `#FCFBF9`)
-  - Body ink: `#334155` (10.01:1 on `#FCFBF9`)
-  - Muted metadata ink: `#475569` (7.33:1 on `#FCFBF9`) / `#575E6D` (6.29:1 on `#FCFBF9`)
-- **Borders:**
-  - Hairline dividers: `#DDD8CE`
-  - Interactive control boundaries (3:1 non-text contrast): `#7C8594`
-- **Single Brand Accent:**
-  - Passport Cobalt: `#1D4ED8` (6.48:1 on `#FCFBF9`; white text on `#1D4ED8` is 6.70:1)
-  - Subtle cobalt wash: `#EFF6FF`
-- **Semantic Statuses Only (Never Decorative):**
-  - Pass: `#065F46` on `#ECFDF5` (7.29:1)
-  - Warning: `#92400E` on `#FFFBEB` (6.84:1)
-  - Fail: `#9F1239` on `#FFF1F2` (7.30:1)
-- **Theme Policy (R-21):** Fixed daylight Archival Paper theme so white-background passport photos, printed guides, and color accuracy checks remain true to physical photographic paper.
+- Primary paper canvas: `#F6F3EC`
+- Recessed ledger surface: `#EDE9DF`
+- Photographic sheet / surface: `#FFFFFF`
+- Darkroom viewfinder housing (portrait frame only): `#14171D`
+- Primary ink: `#14171D`
+- Secondary body ink: `#3D434E`
+- Muted metadata ink: `#5C626E`
+- Hairline border: `#DFDBD0`
+- Control boundary: `#848A94`
+- Brand accent: Consular Cobalt `#1B43A8` (hover `#16368A`, wash `#ECF1FB`)
+- Semantic status stamps only:
+  - Pass: `#0D5D43` on `#EAF6F1` border `#B6DFCE`
+  - Warning: `#8A4808` on `#FEF5E6` border `#F0D5A2`
+  - Fail: `#931A35` on `#FCEEF1` border `#EDC2CC`
 
 ## Typography
-- **Display Headings:** `Instrument Serif` — carries consular/document authority for page titles (`h1`) and key section headings.
-- **UI & Reading Prose:** `Plus Jakarta Sans` — legible across mobile and desktop toolbars, forms, and long-form guides.
-- **Technical Measurements:** `JetBrains Mono` — strictly for pixel dimensions, byte budgets, hex headers, ratios, and 16-character confirmation codes (`tabular-nums`).
+- Display headings: `Instrument Serif` (weight `400`, normal style, tight tracking at display sizes)
+- UI & prose: `Plus Jakarta Sans` (weights `400`, `500`, `600`, sentence case everywhere)
+- Readouts & byte counts: `JetBrains Mono` (weights `400`, `500`, `tabular-nums`)
 
-## Structural & Craft Rules
-- No decorative eyebrow pill badges above `h1` headlines.
-- No gradients, glassmorphism stacks, ambient glows, or generic SaaS card grids.
-- No `Sparkles` icons or looping `animate-pulse` / `animate-ping` dots.
-- No em dashes (`—`) in UI copy.
-- All buttons and controls carry ≥ 44×44 px touch targets on mobile, visible `:focus-visible` indicators, `cursor: pointer`, and complete empty/loading/error states.
+## Craft Rules
+- No decorative eyebrow pill badges, no gradients, no glowing marks, no confetti, no uppercase tracked section headers, no trailing periods on headlines/labels/buttons, no em dashes (`—`).
+- Motion uses one easing curve (`cubic-bezier(0.22, 1, 0.36, 1)`) on named properties only and respects `prefers-reduced-motion`.
+- All interactive elements meet ≥ 44×44 px touch targets on mobile, visible `:focus-visible` outlines, and full empty/loading/error states.

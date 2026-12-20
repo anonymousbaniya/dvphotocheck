@@ -11,7 +11,7 @@ import type { FaceLandmarker as FaceLandmarkerType } from '@mediapipe/tasks-visi
 let landmarkerInstance: FaceLandmarkerType | null = null;
 let landmarkerPromise: Promise<FaceLandmarkerType> | null = null;
 
-const WASM_CDN_PATH = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@latest/wasm';
+const WASM_CDN_PATH = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.35/wasm';
 const MODEL_ASSET_URL = 'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/latest/face_landmarker.task';
 
 /**

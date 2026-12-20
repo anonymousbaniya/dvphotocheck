@@ -1,13 +1,13 @@
 {
-  "name": "DVPhotoCheck: Free DV Lottery Photo Checker",
+  "name": "DV Photo Check (DVPhotoCheck): Free DV Lottery Photo Checker",
   "short_name": "DVPhotoCheck",
-  "description": "DVPhotoCheck (dvphotocheck.tech) is a client-side U.S. Diversity Visa photo checker and 600x600 biometric validator with zero server uploads.",
+  "description": "Free client-side DV photo check by DVPhotoCheck (dvphotocheck.tech). 600x600 biometric cropper and 13-point validator with eyeglasses detection and zero server uploads.",
   "start_url": "/",
   "id": "/",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#fcfbf9",
-  "theme_color": "#1d4ed8",
+  "background_color": "#f6f3ec",
+  "theme_color": "#1b43a8",
   "categories": ["utilities", "productivity", "photo"],
   "icons": [
     {
@@ -41,9 +41,9 @@
       "description": "Biometric cropping, rotation, and 4x6 print sheet export"
     },
     {
-      "name": "12-Point Photo Audit",
+      "name": "13-Point Photo Audit",
       "url": "/checker",
-      "description": "Audit your photo against Department of State specs"
+      "description": "Audit your photo including eyeglasses detection against Department of State specs"
     },
     {
       "name": "Confirmation Vault",

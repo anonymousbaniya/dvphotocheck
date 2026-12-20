@@ -8,9 +8,9 @@ import { DV_SEO_FAQS } from "@/lib/constants/seo-faqs";
 import { buildBreadcrumbJsonLd, buildRouteMetadata, SITE_NAME, SITE_URL } from "@/lib/seo/metadata";
 
 export const metadata: Metadata = buildRouteMetadata({
-  title: "DVPhotoCheck (DV Photo Check) | Free DV Lottery Photo Checker & 600x600 Tool",
+  title: "DV Photo Check (DVPhotoCheck) | Free 600×600 DV Lottery Photo Checker",
   description:
-    "Use DVPhotoCheck (dvphotocheck.tech) to run an instant DV Photo Check and 600x600 crop for your U.S. Diversity Visa entry. Verify 240 KB JPEG size, head height (50%-69%), eye level, and white background locally.",
+    "Run a free DV photo check with DVPhotoCheck (dvphotocheck.tech). Verify 600×600 px size, 240 KB JPEG limit, head height (50%–69%), eye level, plain white background, and eyeglasses locally with zero uploads.",
   path: "/",
   absoluteTitle: true,
 });
@@ -19,49 +19,49 @@ const SPECIMEN_DEFECTS = [
   {
     code: "01",
     src: "/images/reference/ref_eyeglasses.jpg",
-    title: "Eyeglasses Prohibited",
+    title: "Eyeglasses prohibited",
     status: "Rejected",
     reason:
-      "Frames and lens glare interfere with biometric eye landmarks. Remove all glasses, including clear prescription frames.",
+      "Frames, wire rims, tint, and lens glare interfere with biometric landmarks. Remove all glasses before taking the photo.",
   },
   {
     code: "02",
     src: "/images/reference/ref_dark_background.jpg",
-    title: "Cast Shadows & Dark Backdrop",
+    title: "Cast shadows or dark backdrop",
     status: "Rejected",
     reason:
-      "Wall shadows or tinted backgrounds fail luminance checks. Stand 3 to 4 feet ahead of an evenly lit plain white surface.",
+      "Wall shadows or dark walls fail luminance checks. Stand 3 to 4 feet ahead of an evenly lit plain white surface.",
   },
   {
     code: "03",
     src: "/images/reference/ref_tilted_head.jpg",
-    title: "Tilted Head or Off-Center Gaze",
+    title: "Tilted head or turned gaze",
     status: "Rejected",
     reason:
-      "Head roll beyond 3 degrees or looking away from the lens fails pose tolerances. Face the camera squarely with neutral expression.",
+      "Head roll beyond 3 degrees or looking away from the lens fails pose tolerances. Face the camera squarely with a neutral expression.",
   },
 ];
 
-const BEFORE_YOU_SUBMIT_RULES = [
+const SUBMISSION_RULES = [
   {
     num: "01",
-    title: "Taken within the last 6 months",
-    detail: "Reusing a photo from a previous Diversity Visa cycle triggers automatic consular disqualification.",
+    title: "Taken within 6 months",
+    detail: "Reusing a photo from an earlier Diversity Visa cycle triggers automatic disqualification.",
   },
   {
     num: "02",
-    title: "Neutral expression, eyes open",
-    detail: "Both eyes must remain open and unobstructed with your mouth naturally closed.",
+    title: "Neutral face, eyes open",
+    detail: "Look directly at the lens with both eyes clearly open and mouth naturally closed.",
   },
   {
     num: "03",
     title: "No hats or uniforms",
-    detail: "Head coverings are permitted only for documented religious or medical reasons and must not cast facial shadows.",
+    detail: "Head coverings are allowed only for documented religious or medical reasons without facial shadows.",
   },
   {
     num: "04",
-    title: "No digital retouching or cutout halos",
-    detail: "Do not airbrush skin or cut out backgrounds with rough edges. Use Clean BG only to balance off-white wall exposure.",
+    title: "No digital retouching",
+    detail: "Do not airbrush skin or cut out backgrounds with halos. Use Clean wall only to lift off-white exposure.",
   },
 ];
 
@@ -69,44 +69,44 @@ const WORKBENCH_DIRECTORY = [
   {
     num: "01",
     href: "/crop",
-    title: "Crop Studio",
-    scope: "600×600 or 1200×1200 px export, manual luminance slider, and multi-member Family ZIP packager.",
-    cta: "Open Studio",
+    title: "Crop studio",
+    scope: "600×600 or 1200×1200 px export, manual luminance slider, eyeglasses check, and family ZIP packager.",
+    cta: "Open studio",
   },
   {
     num: "02",
     href: "/checker",
-    title: "12-Point Compliance Audit",
-    scope: "Full technical and biometric report with visual measurement rulers, shadow flagging, and EXIF stripper.",
-    cta: "Run 12-Point Audit",
+    title: "13-point compliance audit",
+    scope: "Full technical, biometric, shadow, EXIF metadata, and eyeglasses report with visual rulers.",
+    cta: "Run audit",
   },
   {
     num: "03",
     href: "/eligibility",
-    title: "Eligibility Calculator",
-    scope: "Check country nativity chargeability, spouse cross-chargeability, and O*NET work or high school rules.",
-    cta: "Check Eligibility",
+    title: "Eligibility calculator",
+    scope: "Check birth country chargeability, spouse cross-chargeability, and O*NET work or education rules.",
+    cta: "Check eligibility",
   },
   {
     num: "04",
     href: "/checklist",
-    title: "Entry & Selectee Checklist",
-    scope: "Track preparation steps from October registration through May results, DS-260 filing, and interview.",
-    cta: "Open Checklist",
+    title: "Entry & selectee checklist",
+    scope: "Track steps from registration through May results, DS-260 filing, and consular interview prep.",
+    cta: "Open checklist",
   },
   {
     num: "05",
     href: "/vault",
-    title: "Encrypted Confirmation Vault",
-    scope: "Store your 16-character confirmation number locally with AES-256-GCM encryption and printable backup cards.",
-    cta: "Open Vault",
+    title: "Confirmation vault",
+    scope: "Store 16-character confirmation numbers locally with AES-256-GCM encryption and backup cards.",
+    cta: "Open vault",
   },
   {
     num: "06",
     href: "/guides",
-    title: "8 Official Process Guides",
-    scope: "Detailed walkthroughs on photo geometry, DS-260 filing, civil documents, Visa Bulletin numbers, and scam defense.",
-    cta: "Read Guides",
+    title: "8 applicant guides",
+    scope: "Reference manuals on photo rules, DS-260 filing, civil documents, Visa Bulletin, and scam defense.",
+    cta: "Read guides",
   },
 ];
 
@@ -118,17 +118,23 @@ export default function HomePage() {
         "@type": ["WebApplication", "SoftwareApplication"],
         "@id": `${SITE_URL}/#webapp`,
         name: "DVPhotoCheck",
-        alternateName: ["dvphotocheck", "DV Photo Check", "DV Lottery Photo Checker"],
+        alternateName: [
+          "DV Photo Check",
+          "dvphotocheck",
+          "DV Lottery Photo Checker",
+          "Green Card Photo Checker",
+        ],
         url: `${SITE_URL}/`,
         applicationCategory: "UtilityApplication",
         operatingSystem: "Web Browser",
         isAccessibleForFree: true,
         browserRequirements: "Requires JavaScript, WebAssembly, and HTML5 Canvas support",
         featureList: [
+          "13-point biometric and file header DV photo check",
+          "Automatic eyeglasses, frame, tint, and lens glare warning",
           "600x600 and 1200x1200 square crop studio",
           "MediaPipe 478-point facial landmark auto-alignment",
-          "Binary-search JPEG compression under 240 KB",
-          "12-point biometric and file header compliance audit",
+          "Binary-search JPEG compression strictly under 240 KB",
           "4x6 inch 300 DPI interview print sheet generator",
           "Client-side AES-256-GCM confirmation number vault",
         ],
@@ -138,7 +144,7 @@ export default function HomePage() {
           priceCurrency: "USD",
         },
         description:
-          "Free client-side U.S. Diversity Visa (DV Lottery) photo checker and 600x600 biometric cropper compliant with 22 C.F.R. § 42.33.",
+          "Free zero-upload DV photo check and 600x600 biometric cropper compliant with U.S. Department of State 22 C.F.R. § 42.33 rules, including eyeglasses detection.",
         screenshot: `${SITE_URL}/og-image.png`,
         image: `${SITE_URL}/icon-512.png`,
         publisher: {
@@ -148,9 +154,9 @@ export default function HomePage() {
       {
         "@type": "HowTo",
         "@id": `${SITE_URL}/#howto`,
-        name: "How to Check and Frame a 600x600 U.S. DV Lottery Photo",
+        name: "How to run a DV photo check and frame a 600×600 DV Lottery photo",
         description:
-          "Validate dimensions, byte size, head height, eye level, and white background locally using DVPhotoCheck before uploading to dvprogram.state.gov.",
+          "Verify dimensions, 240 KB byte size, head height, eye level, white background, and eyeglasses locally using DVPhotoCheck before uploading to dvprogram.state.gov.",
         totalTime: "PT1M",
         tool: [{ "@type": "HowToTool", name: "DVPhotoCheck Web Workbench" }],
         step: [
@@ -163,14 +169,14 @@ export default function HomePage() {
           {
             "@type": "HowToStep",
             position: 2,
-            name: "Align head height and eye level",
-            text: "Run Auto-Align or adjust zoom, tilt, and pan so head height fills 50% to 69% and pupils sit inside the 56% to 69% band from the bottom edge.",
+            name: "Review eyeglasses, background, and alignment checks",
+            text: "Check for eyeglasses warnings, confirm a plain white shadow-free backdrop, and align head height to 50%–69% with pupils in the 56%–69% eye band.",
           },
           {
             "@type": "HowToStep",
             position: 3,
-            name: "Verify diagnostics and download under 240 KB",
-            text: "Confirm all six core diagnostic checks pass and export a metadata-free 600x600 JPEG strictly below 240 KB or a 4x6 print sheet.",
+            name: "Export a compliant 600×600 JPEG under 240 KB",
+            text: "Download a metadata-free 600×600 baseline JPEG strictly under 240 KB or generate a 4×6 interview print sheet.",
           },
         ],
       },
@@ -197,94 +203,91 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd) }}
       />
 
-      <div className="w-full bg-[#fcfbf9] text-[#0f172a]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-12 sm:space-y-16">
-          {/* 1. Editorial Header Strip */}
-          <section className="pb-6 border-b border-[#ddd8ce] flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-            <div className="max-w-2xl space-y-2">
-              <h1 className="font-editorial text-3xl sm:text-5xl text-[#0f172a] tracking-tight leading-[1.06]">
-                DVPhotoCheck: Verify and frame your 600×600 DV Lottery photo.
-              </h1>
-              <p className="text-sm sm:text-base text-[#334155] leading-relaxed">
-                Run an instant <strong>DV Photo Check</strong> against official U.S. Department of State specs (600×600 px, max 240 KB JPEG, 50%–69% head height, 56%–69% eye level, plain white background) inside browser memory with zero uploads.
-              </p>
+      <div className="w-full bg-[#f6f3ec] text-[#14171d]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-16 sm:space-y-20">
+          {/* 1. Editorial Header & Direct Answer */}
+          <section className="space-y-4">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 border-b border-[#dfdbd0]">
+              <div className="max-w-2xl space-y-2.5">
+                <h1 className="font-editorial text-4xl sm:text-5xl lg:text-[56px] text-[#14171d] tracking-[-0.025em] leading-[1.03]">
+                  DVPhotoCheck: free DV photo check for 600×600 entries
+                </h1>
+                <p className="text-sm sm:text-base text-[#3d434e] leading-relaxed max-w-xl">
+                  Check and crop your U.S. Diversity Visa (Green Card Lottery) portrait locally for 600×600 px dimensions, 240 KB JPEG limit, head height, eye level, white backdrop, and eyeglasses with zero server uploads.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono text-xs text-[#3d434e] tabular-nums shrink-0 pb-1">
+                <span>600×600 px</span>
+                <span aria-hidden="true" className="hidden sm:inline text-[#848a94]">·</span>
+                <span>Max 240 KB</span>
+                <span aria-hidden="true" className="hidden sm:inline text-[#848a94]">·</span>
+                <span>13 checks incl. glasses</span>
+              </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] text-[#334155] bg-[#f4f2ec] border border-[#ddd8ce] px-3.5 py-2.5 rounded-md shrink-0">
-              <span>600×600 PX</span>
-              <span aria-hidden="true" className="text-[#7c8594]">/</span>
-              <span>MAX 240 KB</span>
-              <span aria-hidden="true" className="text-[#7c8594]">/</span>
-              <span>HEAD 50–69%</span>
-              <span aria-hidden="true" className="text-[#7c8594]">/</span>
-              <span>EYES 56–69%</span>
-            </div>
+            {/* 2. Interactive Optical Workbench */}
+            <PhotoWorkbenchClient />
           </section>
 
-          {/* 2. Interactive Photo Workbench & Live Diagnostic */}
-          <PhotoWorkbenchClient />
-
-          {/* 3. Photographic Reference Specimens */}
+          {/* 3. Photographic Reference Specimens (text-free, optimized) */}
           <section aria-labelledby="specimens-heading" className="space-y-6">
-            <div className="pb-4 border-b border-[#ddd8ce] flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-              <div>
-                <h2 id="specimens-heading" className="font-editorial text-2xl sm:text-3xl text-[#0f172a] tracking-tight">
-                  Reference Specimens: Accepted vs. Disqualified
+            <div className="pb-4 border-b border-[#dfdbd0] flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+              <div className="space-y-1">
+                <h2 id="specimens-heading" className="font-editorial text-3xl sm:text-4xl text-[#14171d] tracking-[-0.02em]">
+                  Accepted vs. rejected specimens
                 </h2>
-                <p className="text-sm text-[#475569] mt-1">
-                  Compare your portrait against actual State Department lighting and framing examples.
+                <p className="text-sm text-[#3d434e]">
+                  Compare your portrait against common U.S. Department of State rejection triggers.
                 </p>
               </div>
               <Link
                 href="/guides/photo-requirements"
-                className="text-xs font-semibold text-[#1d4ed8] hover:underline inline-flex items-center min-h-[36px]"
+                className="text-sm font-medium text-[#1b43a8] hover:underline inline-flex items-center min-h-[36px]"
               >
-                Read full photo specification guide
+                Read photo specification guide
               </Link>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-              <div className="lg:col-span-5 border border-[#a7f3d0] rounded-lg bg-white p-5 flex flex-col justify-between">
-                <div className="space-y-4">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-xs font-bold text-[#065f46] bg-[#ecfdf5] border border-[#a7f3d0] px-2.5 py-0.5 rounded-sm">
-                      COMPLIANT SPECIMEN
-                    </span>
-                    <span className="font-mono text-xs text-[#475569]">600×600 · 24-bit</span>
-                  </div>
-
-                  <div className="w-full max-w-[320px] mx-auto aspect-square border border-[#ddd8ce] rounded-sm overflow-hidden bg-white">
-                    <Image
-                      src="/images/reference/ref_compliant.jpg"
-                      alt="Compliant DV Lottery portrait photo showing neutral expression, plain white background, and 59.5 percent head proportion"
-                      width={320}
-                      height={320}
-                      priority
-                      className="w-full h-full object-cover object-center"
-                    />
-                  </div>
+              <div className="lg:col-span-5 border border-[#b6dfce] rounded-xl bg-white p-5 flex flex-col justify-between gap-4">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono text-xs font-medium text-[#0d5d43] bg-[#eaf6f1] border border-[#b6dfce] px-2 py-0.5 rounded">
+                    Accepted
+                  </span>
+                  <span className="font-mono text-xs text-[#5c626e] tabular-nums">600×600 · 24-bit</span>
                 </div>
 
-                <div className="mt-4 pt-4 border-t border-[#ddd8ce] space-y-1">
-                  <h3 className="text-base font-bold text-[#0f172a]">
-                    Ideal Acceptance Framing
+                <div className="w-full max-w-[300px] mx-auto aspect-square border border-[#dfdbd0] rounded-lg overflow-hidden bg-white">
+                  <Image
+                    src="/images/reference/ref_compliant.jpg"
+                    alt="Compliant DV Lottery portrait showing neutral expression, plain white backdrop, no glasses, and balanced head ratio"
+                    width={300}
+                    height={300}
+                    className="w-full h-full object-cover object-center"
+                  />
+                </div>
+
+                <div className="pt-3 border-t border-[#dfdbd0] space-y-1">
+                  <h3 className="text-sm sm:text-base font-semibold text-[#14171d]">
+                    Ideal acceptance framing
                   </h3>
-                  <p className="text-xs sm:text-sm text-[#334155] leading-relaxed">
-                    Neutral facial expression, eyes level and open, plain white backdrop without wall shadows, and no eyeglasses.
+                  <p className="text-xs sm:text-sm text-[#3d434e] leading-relaxed">
+                    Neutral expression, eyes level and open, plain white background without wall shadows, and zero eyeglasses.
                   </p>
                 </div>
               </div>
 
-              <div className="lg:col-span-7 border border-[#ddd8ce] rounded-lg bg-white divide-y divide-[#ddd8ce] flex flex-col justify-between">
+              <div className="lg:col-span-7 border border-[#dfdbd0] rounded-xl bg-white divide-y divide-[#dfdbd0] flex flex-col justify-between">
                 {SPECIMEN_DEFECTS.map((defect) => (
                   <div
                     key={defect.code}
-                    className="p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center gap-4"
+                    className="p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center gap-4 flex-1"
                   >
-                    <div className="w-24 h-24 sm:w-28 sm:h-28 shrink-0 border border-[#fecdd3] rounded-sm overflow-hidden bg-white">
+                    <div className="w-24 h-24 sm:w-28 sm:h-28 shrink-0 border border-[#edc2cc] rounded-lg overflow-hidden bg-white">
                       <Image
                         src={defect.src}
-                        alt={`Disqualified DV Lottery photo example: ${defect.title}`}
+                        alt={`Rejected DV Lottery photo example: ${defect.title}`}
                         width={112}
                         height={112}
                         className="w-full h-full object-cover object-center"
@@ -292,17 +295,17 @@ export default function HomePage() {
                     </div>
                     <div className="space-y-1.5 min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-mono text-[11px] font-semibold text-[#575e6d]">
-                          CASE {defect.code}
+                        <span className="font-mono text-xs text-[#5c626e] tabular-nums">
+                          Case {defect.code}
                         </span>
-                        <span className="font-mono text-[10px] font-bold px-2 py-0.5 rounded-sm bg-[#fff1f2] text-[#9f1239] border border-[#fecdd3]">
-                          {defect.status.toUpperCase()}
+                        <span className="font-mono text-xs font-medium px-2 py-0.5 rounded bg-[#fceef1] text-[#931a35] border border-[#edc2cc]">
+                          {defect.status}
                         </span>
                       </div>
-                      <h3 className="text-sm sm:text-base font-bold text-[#0f172a]">
+                      <h3 className="text-sm sm:text-base font-semibold text-[#14171d]">
                         {defect.title}
                       </h3>
-                      <p className="text-xs sm:text-sm text-[#334155] leading-relaxed">
+                      <p className="text-xs sm:text-sm text-[#3d434e] leading-relaxed">
                         {defect.reason}
                       </p>
                     </div>
@@ -312,64 +315,69 @@ export default function HomePage() {
             </div>
           </section>
 
-          {/* 4. Asymmetric Policy Rules + Applicant Toolkit Directory */}
-          <section aria-labelledby="toolkit-heading" className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <div className="lg:col-span-5 space-y-4">
-              <div className="pb-3 border-b border-[#ddd8ce]">
-                <h2 className="font-editorial text-2xl sm:text-3xl text-[#0f172a] tracking-tight">
-                  Submission Policy Rules
+          {/* 4. Balanced 4-Column Submission Rules + 2x3 Toolkit Directory */}
+          <section aria-labelledby="rules-heading" className="space-y-12">
+            <div className="space-y-5">
+              <div className="pb-4 border-b border-[#dfdbd0]">
+                <h2 id="rules-heading" className="font-editorial text-3xl sm:text-4xl text-[#14171d] tracking-[-0.02em]">
+                  Submission policy rules
                 </h2>
-                <p className="text-xs sm:text-sm text-[#475569] mt-1">
-                  Non-geometric rules checked by consular systems and reviewing officers.
+                <p className="text-sm text-[#3d434e] mt-1">
+                  Non-geometric criteria reviewed by consular systems and interviewing officers.
                 </p>
               </div>
 
-              <ol className="divide-y divide-[#ddd8ce] border border-[#ddd8ce] rounded-lg bg-white">
-                {BEFORE_YOU_SUBMIT_RULES.map((rule) => (
-                  <li key={rule.num} className="p-4 flex items-start gap-3.5">
-                    <span className="font-mono text-xs font-bold text-[#1d4ed8] pt-0.5 shrink-0">
+              <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-[#dfdbd0] rounded-xl bg-white divide-y sm:divide-y-0 divide-[#dfdbd0] overflow-hidden">
+                {SUBMISSION_RULES.map((rule, idx) => (
+                  <li
+                    key={rule.num}
+                    className={`p-5 space-y-2 ${
+                      idx % 2 === 1 ? "sm:border-l sm:border-[#dfdbd0]" : ""
+                    } ${idx >= 2 ? "sm:border-t lg:border-t-0 lg:border-l sm:border-[#dfdbd0]" : ""}`}
+                  >
+                    <span className="font-mono text-xs text-[#1b43a8] tabular-nums block">
                       {rule.num}
                     </span>
-                    <div className="space-y-1">
-                      <h3 className="text-sm font-bold text-[#0f172a]">{rule.title}</h3>
-                      <p className="text-xs text-[#334155] leading-relaxed">{rule.detail}</p>
-                    </div>
+                    <h3 className="text-sm font-semibold text-[#14171d]">{rule.title}</h3>
+                    <p className="text-xs text-[#3d434e] leading-relaxed">{rule.detail}</p>
                   </li>
                 ))}
               </ol>
             </div>
 
-            <div className="lg:col-span-7 space-y-4">
-              <div className="pb-3 border-b border-[#ddd8ce]">
-                <h2 id="toolkit-heading" className="font-editorial text-2xl sm:text-3xl text-[#0f172a] tracking-tight">
-                  Applicant Tools &amp; Guides
+            <div className="space-y-5">
+              <div className="pb-4 border-b border-[#dfdbd0]">
+                <h2 id="toolkit-heading" className="font-editorial text-3xl sm:text-4xl text-[#14171d] tracking-[-0.02em]">
+                  Applicant tools &amp; guides
                 </h2>
-                <p className="text-xs sm:text-sm text-[#475569] mt-1">
-                  Dedicated local utilities for family batching, eligibility checks, confirmation storage, and DS-260 prep.
+                <p className="text-sm text-[#3d434e] mt-1">
+                  Local utilities for family photo batches, birth-country eligibility, encrypted confirmation backups, and DS-260 preparation.
                 </p>
               </div>
 
-              <div className="divide-y divide-[#ddd8ce] border border-[#ddd8ce] rounded-lg bg-white">
-                {WORKBENCH_DIRECTORY.map((tool) => (
+              <div className="grid grid-cols-1 md:grid-cols-2 border border-[#dfdbd0] rounded-xl bg-white overflow-hidden">
+                {WORKBENCH_DIRECTORY.map((tool, idx) => (
                   <Link
                     key={tool.href}
                     href={tool.href}
-                    className="p-4 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-[#f4f2ec]/70 transition-colors group"
+                    className={`p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[#f6f3ec]/70 transition-colors ease-optical duration-150 group border-[#dfdbd0] ${
+                      idx % 2 === 1 ? "md:border-l" : ""
+                    } ${idx >= 2 ? "border-t" : idx === 1 ? "border-t md:border-t-0" : ""}`}
                   >
                     <div className="flex items-start gap-3.5 min-w-0">
-                      <span className="font-mono text-xs font-bold text-[#575e6d] pt-1 shrink-0">
+                      <span className="font-mono text-xs text-[#5c626e] pt-0.5 tabular-nums shrink-0">
                         {tool.num}
                       </span>
-                      <div className="space-y-0.5 min-w-0">
-                        <h3 className="text-sm sm:text-base font-bold text-[#0f172a] group-hover:text-[#1d4ed8] transition-colors">
+                      <div className="space-y-1 min-w-0">
+                        <h3 className="text-sm sm:text-base font-semibold text-[#14171d] group-hover:text-[#1b43a8] transition-colors">
                           {tool.title}
                         </h3>
-                        <p className="text-xs text-[#475569] leading-relaxed">
+                        <p className="text-xs text-[#3d434e] leading-relaxed">
                           {tool.scope}
                         </p>
                       </div>
                     </div>
-                    <span className="inline-flex items-center justify-center px-3.5 min-h-[38px] rounded-md border border-[#7c8594] bg-white text-xs font-semibold text-[#0f172a] group-hover:border-[#1d4ed8] group-hover:text-[#1d4ed8] transition-colors shrink-0 self-start sm:self-center">
+                    <span className="inline-flex items-center justify-center px-3.5 min-h-[38px] rounded-md border border-[#848a94] bg-white text-xs font-medium text-[#14171d] group-hover:border-[#1b43a8] group-hover:text-[#1b43a8] transition-colors shrink-0 self-start sm:self-center whitespace-nowrap">
                       {tool.cta}
                     </span>
                   </Link>
@@ -378,13 +386,13 @@ export default function HomePage() {
             </div>
           </section>
 
-          {/* 5. Official Specifications Table & FAQ */}
+          {/* 5. Official Specifications, Comparison Matrix & FAQ */}
           <SeoGuideSection />
 
           {/* 6. Independence Disclaimer */}
-          <aside aria-label="Independence disclaimer" className="pt-4 pb-6 border-t border-[#ddd8ce] text-center text-xs text-[#475569] space-y-1">
+          <aside aria-label="Independence disclaimer" className="pt-6 pb-4 border-t border-[#dfdbd0] text-center text-xs text-[#5c626e] space-y-1">
             <p>
-              Independent verification tool built against public U.S. Department of State Diversity Visa photo standards.
+              Independent DV photo check utility built against public U.S. Department of State Diversity Visa photo standards.
             </p>
             <p>
               Not affiliated with or endorsed by the U.S. Government. All image processing executes locally inside your browser.

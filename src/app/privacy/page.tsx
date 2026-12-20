@@ -45,8 +45,8 @@ export default function PrivacyPage() {
       />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10">
         <header className="space-y-3 border-b border-[#ddd8ce] pb-6">
-          <p className="font-mono text-xs font-bold uppercase tracking-wider text-[#1d4ed8]">
-            Zero-Upload Privacy Architecture
+          <p className="text-xs font-medium text-[#1b43a8]">
+            Zero-upload privacy architecture
           </p>
           <h1 className="font-editorial text-3xl sm:text-5xl text-[#0f172a] tracking-tight">
             Privacy Policy
@@ -63,7 +63,7 @@ export default function PrivacyPage() {
               <h2 className="text-lg font-bold">1. Photographs Stay Strictly in Browser RAM</h2>
             </div>
             <p className="text-sm text-[#334155] leading-relaxed">
-              When you drop, select, or capture a photograph inside the Home Workbench, Crop Studio, or 12-Point Compliance Audit, your browser decodes the image file locally via FileReader, HTML5 Canvas, and WebAssembly (MediaPipe FaceLandmarker and libheif/heic2any when converting Apple HEIC files). DVPhotoCheck does not operate a remote upload endpoint for user photographs, does not store portraits on external servers, and re-encodes downloaded JPEG exports cleanly to remove embedded camera EXIF/GPS tags.
+              When you drop, select, or capture a photograph inside the Home Workbench, Crop Studio, or 13-Point Compliance Audit, your browser decodes the image file locally via FileReader, HTML5 Canvas, and WebAssembly (MediaPipe FaceLandmarker and libheif/heic2any when converting Apple HEIC files). DVPhotoCheck does not operate a remote upload endpoint for user photographs, does not store portraits on external servers, and re-encodes downloaded JPEG exports cleanly to remove embedded camera EXIF/GPS tags.
             </p>
           </section>
 
@@ -106,7 +106,7 @@ export default function PrivacyPage() {
             Contact & Support
           </Link>
           <Link href="/checker" className="px-4 min-h-[44px] inline-flex items-center rounded-md bg-[#1d4ed8] text-white hover:bg-[#1e40af] transition-colors">
-            Run 12-Point Audit
+            Run 13-point audit
           </Link>
         </nav>
       </div>

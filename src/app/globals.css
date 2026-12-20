@@ -3,15 +3,28 @@
 @tailwind utilities;
 
 :root {
-  --bg-primary: #fcfbf9;
-  --bg-secondary: #f4f2ec;
+  --bg-primary: #f6f3ec;
+  --bg-secondary: #ede9df;
   --bg-surface: #ffffff;
-  --border-primary: #ddd8ce;
-  --border-control: #7c8594;
-  --text-primary: #0f172a;
-  --text-body: #334155;
-  --text-muted: #575e6d;
-  --accent-primary: #1d4ed8;
+  --bg-darkroom: #14171d;
+  --border-primary: #dfdbd0;
+  --border-control: #848a94;
+  --text-primary: #14171d;
+  --text-body: #3d434e;
+  --text-muted: #5c626e;
+  --accent-primary: #1b43a8;
+  --accent-hover: #16368a;
+  --accent-wash: #ecf1fb;
+  --status-pass-ink: #0d5d43;
+  --status-pass-bg: #eaf6f1;
+  --status-pass-border: #b6dfce;
+  --status-warn-ink: #8a4808;
+  --status-warn-bg: #fef5e6;
+  --status-warn-border: #f0d5a2;
+  --status-fail-ink: #931a35;
+  --status-fail-bg: #fceef1;
+  --status-fail-border: #edc2cc;
+  --ease-optical: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
@@ -32,7 +45,6 @@
     width: 100%;
   }
 
-  /* R-39: Pointer cursor on all enabled controls, not-allowed on disabled */
   a[href],
   button:not(:disabled),
   summary,
@@ -54,21 +66,22 @@
     cursor: not-allowed;
   }
 
-  /* R-32: High-contrast visible keyboard focus ring */
   :focus-visible {
     outline: 2px solid var(--accent-primary);
     outline-offset: 2px;
   }
 }
 
-/* Touch action control for canvas interaction */
 .canvas-interactive {
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
 }
 
-/* Crisp architectural hairlines */
+.optical-transition {
+  transition-timing-function: var(--ease-optical);
+}
+
 .hairline-b {
   border-bottom: 1px solid var(--border-primary);
 }
@@ -81,7 +94,10 @@
   border: 1px solid var(--border-primary);
 }
 
-/* R-39: Respect reduced-motion preference */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

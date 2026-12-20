@@ -273,8 +273,8 @@ export default function EligibilityCalculatorPage() {
               </div>
 
               <div className="pt-4 border-t border-[#fecdd3] space-y-3 text-[#0f172a]">
-                <p className="font-mono text-xs font-bold uppercase tracking-wider">
-                  Cross-Chargeability Option (INA § 202(b))
+                <p className="text-xs font-semibold">
+                  Cross-chargeability option (INA § 202(b))
                 </p>
 
                 <label htmlFor="cross-chargeability-checkbox" className="flex items-center gap-2.5 text-xs font-semibold min-h-[36px]">

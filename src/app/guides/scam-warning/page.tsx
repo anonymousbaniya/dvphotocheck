@@ -89,8 +89,8 @@ export default function ScamWarningGuidePage() {
             },
           ].map((item, idx) => (
             <div key={item.flag} className="p-4 space-y-1">
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded-sm bg-[#9f1239] text-white font-mono uppercase">
-                Red Flag 0{idx + 1}
+              <span className="text-xs font-medium px-2 py-0.5 rounded bg-[#931a35] text-white font-mono tabular-nums">
+                Red flag 0{idx + 1}
               </span>
               <h3 className="text-sm font-bold text-[#0f172a] pt-1">{item.flag}</h3>
               <p className="text-xs font-mono text-[#9f1239]">{item.example}</p>

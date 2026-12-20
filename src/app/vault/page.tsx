@@ -495,7 +495,7 @@ OFFICIAL INSTRUCTIONS:
                 >
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#ddd8ce]">
                     <div>
-                      <span className="font-mono text-[11px] px-2 py-0.5 rounded-sm bg-[#eff6ff] text-[#1d4ed8] border border-[#bfdbfe] font-bold uppercase">
+                      <span className="font-mono text-xs px-2 py-0.5 rounded bg-[#ecf1fb] text-[#1b43a8] border border-[#c4d4f4] font-medium tabular-nums">
                         DV-{rec.programYear}
                       </span>
                       <h2 className="text-lg font-bold text-[#0f172a] mt-1.5">

@@ -188,14 +188,14 @@ export function CameraCapture({ isOpen, onClose, onCapture }: CameraCaptureProps
 
           <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 600 600" aria-hidden="true">
             <rect x="0" y="30" width="600" height="90" fill="#10B981" fillOpacity="0.08" stroke="#10B981" strokeWidth="1.5" strokeDasharray="4 4" />
-            <text x="16" y="52" fill="#34D399" fontSize="15" fontWeight="bold" fontFamily="monospace">CROWN ZONE (50% - 69%)</text>
+            <text x="16" y="52" fill="#34D399" fontSize="14" fontWeight="500" fontFamily="monospace">Crown zone 50%–69%</text>
 
-            <rect x="0" y="186" width="600" height="78" fill="#06B6D4" fillOpacity="0.12" stroke="#06B6D4" strokeWidth="1.5" />
-            <text x="16" y="206" fill="#22D3EE" fontSize="15" fontWeight="bold" fontFamily="monospace">EYE LEVEL BAND (56% - 69%)</text>
-            <line x1="0" y1="225" x2="600" y2="225" stroke="#22D3EE" strokeWidth="2" strokeDasharray="4 4" />
+            <rect x="0" y="186" width="600" height="78" fill="#60A5FA" fillOpacity="0.12" stroke="#60A5FA" strokeWidth="1.5" />
+            <text x="16" y="206" fill="#93C5FD" fontSize="14" fontWeight="500" fontFamily="monospace">Eye band 56%–69%</text>
+            <line x1="0" y1="225" x2="600" y2="225" stroke="#60A5FA" strokeWidth="1.5" strokeDasharray="4 4" />
 
-            <line x1="0" y1="387" x2="600" y2="387" stroke="#10B981" strokeWidth="1.5" strokeDasharray="4 4" />
-            <text x="16" y="410" fill="#34D399" fontSize="15" fontWeight="bold" fontFamily="monospace">CHIN LINE</text>
+            <line x1="0" y1="387" x2="600" y2="387" stroke="#34D399" strokeWidth="1.5" strokeDasharray="4 4" />
+            <text x="16" y="410" fill="#34D399" fontSize="14" fontWeight="500" fontFamily="monospace">Chin line</text>
 
             <line x1="300" y1="0" x2="300" y2="600" stroke="#94A3B8" strokeWidth="1" strokeDasharray="6 6" opacity="0.65" />
             <ellipse cx="300" cy="225" rx="130" ry="175" fill="none" stroke="#60A5FA" strokeWidth="2.5" strokeDasharray="8 6" opacity="0.85" />

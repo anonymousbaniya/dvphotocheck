@@ -1,90 +1,68 @@
-# DV Photo Checker & Biometric Suite (DV-2026 Ready)
+# DV Photo Check (DVPhotoCheck)
 
-A privacy-first, 100% client-side web application for verifying, calibrating, and cropping photos for the U.S. Electronic Diversity Immigrant Visa (Green Card Lottery) Program.
+A free, privacy-first, client-side **DV photo check** and biometric cropper for the U.S. Electronic Diversity Visa (Green Card Lottery) program: **[https://dvphotocheck.tech/](https://dvphotocheck.tech/)**.
 
-Zero server uploads. All image processing, facial landmark calculation, and encryption execute strictly within the browser memory via WebAssembly and HTML5 Canvas.
+Zero server uploads. All image processing, MediaPipe facial landmarking, eyeglasses detection, JPEG compression under 240 KB, and Web Crypto encryption execute strictly inside your browser memory.
 
 ---
 
-## Key Features
+## Live Tools
 
-- **Photo Inspector & Calibration:** Drag-and-drop or use the live camera to inspect your photo with pan, zoom, and rotation controls.
-- **Biometric Overlays:** Official U.S. State Department eye-level band (56%–69% from bottom) and head oval (50%–69% height).
-- **1-Click AI Auto-Align:** Automatic face detection and head-tilt leveling using MediaPipe FaceLandmarker in WebAssembly.
-- **Background Lightener:** Intelligent luminance thresholding to whiten off-white backgrounds without washing out hair or clothing.
-- **Compliant Exporters:**
-  - Standard 600×600 px JPEG strictly compressed under 240 KB with binary-search optimization.
-  - 4×6-inch print sheet (1800×1200 px at 300 DPI) containing 6 photo tiles with cutting guides.
-- **12-Point Compliance Audit:** Comprehensive checks covering file format, dimensions, aspect ratio, color depth, brightness, head/eye proportions, and EXIF metadata stripping.
-- **Crop Studio:** Multi-resolution crop (600×600 or 1200×1200) and family batch processing with single-click ZIP export.
-- **Eligibility Calculator:** 3-step wizard evaluating native country chargeability, cross-chargeability, and education/work qualifications.
-- **Entry Checklist:** 12-step preparation roadmap with LocalStorage progress persistence and printable view.
-- **Confirmation Vault:** Client-side PBKDF2 + AES-256-GCM encrypted confirmation number storage and printable backup card.
-- **Reference Gallery & Guides:** Official photo specimens comparing compliant vs. non-compliant photos.
+- **[DV Photo Check Workbench](https://dvphotocheck.tech/)**: Load, capture, or test sample portraits (glasses, tilted, compliant), check 7 core specs live including eyeglasses, auto-align head height and eye level, and export a 600×600 JPEG strictly below 240 KB or a 4×6 print sheet.
+- **[13-Point DV Photo Audit](https://dvphotocheck.tech/checker)**: Full compliance check (`CHK-01` through `CHK-13`) covering JPEG magic bytes, 240 KB limit, 600×600 to 1200×1200 px dimensions, 1:1 ratio, 24-bit sRGB color, head height (50%–69%), eye level (56%–69%), centering, tilt/pose, background shadows, cheek lighting symmetry, EXIF metadata stripping, and **eyeglasses detection** (frames, wire rims, temple arms, tint, and glare).
+- **[600×600 Crop Studio](https://dvphotocheck.tech/crop)**: Auto-alignment, tilt leveling, background exposure balancing, live eyeglasses warning, 4×6 inch (300 DPI) print sheet generator, and multi-member family ZIP packager.
+- **[Eligibility Calculator](https://dvphotocheck.tech/eligibility)**: Birth-country chargeability, spouse/parent cross-chargeability (`INA § 202(b)`), and education/O*NET Job Zone 4–5 rules.
+- **[Entry & Selectee Checklist](https://dvphotocheck.tech/checklist)**: Local progress tracker covering registration through Entrant Status Check, DS-260, and interview prep.
+- **[Confirmation Vault](https://dvphotocheck.tech/vault)**: Local PBKDF2 + AES-256-GCM encrypted backup for 16-character confirmation numbers with printable PNG cards.
+- **[Applicant Guides](https://dvphotocheck.tech/guides)**: Eight reference manuals grounded in `22 C.F.R. § 42.33` and `9 FAM 502.6`.
 
 ---
 
 ## Tech Stack
 
-- **Framework:** [Next.js 14](https://nextjs.org/) (App Router, Static Export ready)
+- **Framework:** [Next.js 14](https://nextjs.org/) (App Router, static export to `out/`)
 - **UI & Styling:** [React 18](https://react.dev/), [Tailwind CSS](https://tailwindcss.com/), [Lucide React](https://lucide.dev/)
-- **Vision & AI:** [@mediapipe/tasks-vision](https://developers.google.com/mediapipe/solutions/vision/face_landmarker) (Client-side WebAssembly)
-- **Image Processing:** HTML5 Canvas, Sharp (for build-time tests), `heic2any` (HEIC/HEIF conversion)
-- **Utilities:** `jszip`, `canvas-confetti`, `clsx`, `tailwind-merge`
+- **Computer Vision:** [@mediapipe/tasks-vision](https://developers.google.com/mediapipe/solutions/vision/face_landmarker) (FaceLandmarker WASM, pinned to `0.10.35`)
+- **Eyeglasses Detection:** Rotation- and scale-normalized multi-signal CV patch check (`src/lib/validators/glasses-detector.ts`)
+- **Image Processing:** HTML5 Canvas, Sharp (build-time tests), `heic2any` (Apple HEIC/HEIF conversion), `jszip`
 
 ---
 
 ## Getting Started Locally
 
-### Prerequisites
+```bash
+git clone https://github.com/anonymousbaniya/dvphotocheck.git
+cd dvphotocheck
+npm install
+npm run dev
+```
 
-- [Node.js](https://nodejs.org/) (v18.17.0 or later)
-- npm or pnpm
-
-### Installation
-
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/<your-username>/dvphotocheck.git
-   cd dvphotocheck
-   ```
-
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-
-3. Run the development server:
-   ```bash
-   npm run dev
-   ```
-
-4. Open [http://localhost:3000](http://localhost:3000) in your browser.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ---
 
-## Production Build & Deploy
-
-To build the static production bundle:
+## Verification & Production Build
 
 ```bash
+npx tsc --noEmit
+npm run lint
+npm run test:photos
 npm run build
 ```
 
-This generates the static export in the `out/` directory, ready for deployment on [Vercel](https://vercel.com), Netlify, GitHub Pages, or any static web host.
+`npm run build` outputs the static site to `out/`, ready for deployment on [Vercel](https://vercel.com) or any static host.
 
 ---
 
-## Deployment to Vercel
+## Machine-Readable Discovery
 
-1. Push this repository to GitHub.
-2. Sign in to [Vercel](https://vercel.com/) and click **Add New > Project**.
-3. Import your GitHub repository (`dvphotocheck`).
-4. Keep the default settings (Framework Preset: **Next.js**).
-5. Click **Deploy**.
+- [`/robots.txt`](https://dvphotocheck.tech/robots.txt)
+- [`/sitemap.xml`](https://dvphotocheck.tech/sitemap.xml)
+- [`/llms.txt`](https://dvphotocheck.tech/llms.txt)
+- [`/llms-full.txt`](https://dvphotocheck.tech/llms-full.txt)
 
 ---
 
 ## Disclaimer
 
-This utility is an independent verification tool built according to publicly available U.S. Department of State photo specifications. It is not affiliated with, endorsed by, or associated with the U.S. Government or the U.S. Department of State.
+DVPhotoCheck is an independent verification utility built against publicly available U.S. Department of State photo specifications (`22 C.F.R. § 42.33`). It is not affiliated with or endorsed by the U.S. Government. Official Diversity Visa entries and status checks happen exclusively and free of charge on [dvprogram.state.gov](https://dvprogram.state.gov).

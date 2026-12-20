@@ -46,8 +46,8 @@ export default function ContactPage() {
       />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10">
         <header className="space-y-3 border-b border-[#ddd8ce] pb-6">
-          <p className="font-mono text-xs font-bold uppercase tracking-wider text-[#1d4ed8]">
-            Technical Support & Escalation Triage
+          <p className="text-xs font-medium text-[#1b43a8]">
+            Technical support &amp; escalation triage
           </p>
           <h1 className="font-editorial text-3xl sm:text-5xl text-[#0f172a] tracking-tight">
             Contact & Issue Reporting

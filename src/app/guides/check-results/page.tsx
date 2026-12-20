@@ -41,7 +41,7 @@ export default function CheckResultsGuidePage() {
           <span>Results Open Annually in May</span>
         </p>
         <p className="text-xs sm:text-sm leading-relaxed">
-          Entrant Status Check for the DV-2026 program opened in <strong>May 2025</strong> and remains open until <strong>September 30, 2026</strong>. For DV-2027, results open in <strong>May 2026</strong>.
+          Entrant Status Check traditionally opens in <strong>May</strong> for the cycle registered the prior autumn and stays open through <strong>September 30</strong> of the fiscal year. Always verify live opening and closing dates on <strong>dvprogram.state.gov</strong>.
         </p>
       </div>
 

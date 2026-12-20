@@ -106,7 +106,7 @@ export default function GuidesHubIndexPage() {
               Ready to verify your entry photograph?
             </h2>
             <p className="text-xs sm:text-sm text-[#334155]">
-              Align your portrait or run the 12-point biometric inspection locally before submitting on dvprogram.state.gov.
+              Align your portrait or run the 13-point biometric and eyeglasses inspection locally before submitting on dvprogram.state.gov.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3 shrink-0">
@@ -120,7 +120,7 @@ export default function GuidesHubIndexPage() {
               href="/checker"
               className="px-5 min-h-[44px] rounded-md text-xs sm:text-sm font-semibold bg-white text-[#0f172a] hover:bg-[#fcfbf9] transition-colors border border-[#7c8594] inline-flex items-center justify-center"
             >
-              Run 12-Point Audit
+              Run 13-point audit
             </Link>
           </div>
         </div>
