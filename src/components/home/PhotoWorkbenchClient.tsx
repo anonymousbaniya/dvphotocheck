@@ -2,7 +2,6 @@
 
 import React, { useState, useRef, useEffect, useCallback } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import {
   Upload,
   Camera,
@@ -571,65 +570,54 @@ export function PhotoWorkbenchClient() {
                 ? stageMessage
                 : imageResult
                 ? `${imageResult.width}×${imageResult.height} px loaded`
-                : "Specimen preview"}
+                : "Ready for upload"}
             </span>
           </div>
 
           <div className="p-4 sm:p-6 flex-1 flex flex-col justify-between gap-5">
             {!imageResult ? (
               <>
-                {/* Optical darkroom proof sheet displaying real specimen */}
-                <div className="relative rounded-lg bg-[#14171d] p-4 sm:p-6 flex flex-col items-center justify-center gap-4">
-                  <div className="relative w-full max-w-[300px] sm:max-w-[320px] aspect-square rounded overflow-hidden bg-white">
-                    <Image
-                      src="/images/reference/ref_compliant.jpg"
-                      alt="Sample compliant DV Lottery portrait aligned inside 600x600 calibration reticle"
-                      width={320}
-                      height={320}
-                      priority
-                      className="w-full h-full object-cover object-center"
-                    />
-                    {/* Calibrated eye band & oval reticle */}
-                    <svg
-                      className="absolute inset-0 w-full h-full pointer-events-none"
-                      viewBox="0 0 600 600"
-                      aria-hidden="true"
-                    >
-                      <rect
-                        x="0"
-                        y="186"
-                        width="600"
-                        height="78"
-                        fill="#1b43a8"
-                        fillOpacity="0.10"
-                      />
-                      <line x1="0" y1="186" x2="600" y2="186" stroke="#1b43a8" strokeWidth="1.5" strokeDasharray="6 4" strokeOpacity="0.7" />
-                      <line x1="0" y1="264" x2="600" y2="264" stroke="#1b43a8" strokeWidth="1.5" strokeDasharray="6 4" strokeOpacity="0.7" />
-                      <line x1="300" y1="0" x2="300" y2="600" stroke="#14171d" strokeWidth="1" strokeOpacity="0.22" />
-                      <ellipse
-                        cx="300"
-                        cy="265"
-                        rx="124"
-                        ry="168"
-                        fill="none"
-                        stroke="#1b43a8"
-                        strokeWidth="2"
-                        strokeDasharray="8 6"
-                      />
-                      {/* Corner L-tick reticles */}
-                      <path d="M22 46V22H46" fill="none" stroke="#14171d" strokeWidth="2.5" strokeOpacity="0.7" />
-                      <path d="M554 22H578V46" fill="none" stroke="#14171d" strokeWidth="2.5" strokeOpacity="0.7" />
-                      <path d="M22 554V578H46" fill="none" stroke="#14171d" strokeWidth="2.5" strokeOpacity="0.7" />
-                      <path d="M554 578H578V554" fill="none" stroke="#14171d" strokeWidth="2.5" strokeOpacity="0.7" />
-                    </svg>
+                {/* Blank touch-anywhere upload surface inside optical reticle frame */}
+                <button
+                  type="button"
+                  onClick={() => fileInputRef.current?.click()}
+                  disabled={isProcessing}
+                  aria-label="Upload a photo to check. Tap or click anywhere in this area to choose a JPEG, PNG, WebP, or HEIC image."
+                  className={`group relative w-full flex-1 min-h-[300px] sm:min-h-[360px] rounded-lg border border-dashed p-6 sm:p-8 flex flex-col items-center justify-center gap-4 text-center transition-colors ease-optical duration-150 disabled:opacity-60 ${
+                    isDragActive
+                      ? "bg-[#1d2a44] border-[#7ea0f0]"
+                      : "bg-[#14171d] border-white/25 hover:bg-[#1a1f28] hover:border-white/40 active:bg-[#222834]"
+                  }`}
+                >
+                  {/* Optical corner L-tick reticles */}
+                  <span aria-hidden="true" className="absolute top-4 left-4 w-5 h-5 border-t-2 border-l-2 border-[#f6f3ec]/40 group-hover:border-[#f6f3ec]/70 transition-colors" />
+                  <span aria-hidden="true" className="absolute top-4 right-4 w-5 h-5 border-t-2 border-r-2 border-[#f6f3ec]/40 group-hover:border-[#f6f3ec]/70 transition-colors" />
+                  <span aria-hidden="true" className="absolute bottom-4 left-4 w-5 h-5 border-b-2 border-l-2 border-[#f6f3ec]/40 group-hover:border-[#f6f3ec]/70 transition-colors" />
+                  <span aria-hidden="true" className="absolute bottom-4 right-4 w-5 h-5 border-b-2 border-r-2 border-[#f6f3ec]/40 group-hover:border-[#f6f3ec]/70 transition-colors" />
+
+                  <div className="w-12 h-12 rounded-md border border-white/20 bg-white/10 text-[#f6f3ec] flex items-center justify-center">
+                    <Upload className="w-5 h-5" strokeWidth={1.5} aria-hidden="true" />
                   </div>
 
-                  <div className="w-full max-w-[320px] flex items-center justify-between text-xs font-mono text-[#d4d8e0] tabular-nums">
-                    <span>Head 59.5%</span>
-                    <span>Eyes 62.5%</span>
-                    <span>0.0° tilt</span>
+                  <div className="space-y-1.5 max-w-sm">
+                    <p className="text-base sm:text-lg font-medium text-[#f6f3ec]">
+                      {isProcessing
+                        ? "Reading photo..."
+                        : isDragActive
+                        ? "Drop your photo to upload"
+                        : "Tap anywhere to upload a photo"}
+                    </p>
+                    <p className="text-xs sm:text-sm text-[#c7cdd8] leading-relaxed">
+                      Or drag and drop JPEG, PNG, WebP, or HEIC. Processed locally in your browser.
+                    </p>
                   </div>
-                </div>
+
+                  <div className="pt-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs font-mono text-[#c7cdd8] tabular-nums">
+                    <span>600×600 px</span>
+                    <span>Head 50% to 69%</span>
+                    <span>Max 240 KB</span>
+                  </div>
+                </button>
 
                 {/* Action controls right below viewfinder */}
                 <div className="space-y-4">
