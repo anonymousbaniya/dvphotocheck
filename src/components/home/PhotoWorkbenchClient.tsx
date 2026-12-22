@@ -605,7 +605,7 @@ export function PhotoWorkbenchClient() {
                         ? "Reading photo..."
                         : isDragActive
                         ? "Drop your photo to upload"
-                        : "Tap anywhere to upload a photo"}
+                        : "Upload a photo"}
                     </p>
                     <p className="text-xs sm:text-sm text-[#c7cdd8] leading-relaxed">
                       Or drag and drop JPEG, PNG, WebP, or HEIC. Processed locally in your browser.
