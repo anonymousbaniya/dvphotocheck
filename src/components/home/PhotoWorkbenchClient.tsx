@@ -585,34 +585,34 @@ export function PhotoWorkbenchClient() {
                   aria-label="Upload a photo to check. Tap or click anywhere in this area to choose a JPEG, PNG, WebP, or HEIC image."
                   className={`group relative w-full flex-1 min-h-[300px] sm:min-h-[360px] rounded-lg border border-dashed p-6 sm:p-8 flex flex-col items-center justify-center gap-4 text-center transition-colors ease-optical duration-150 disabled:opacity-60 ${
                     isDragActive
-                      ? "bg-[#1d2a44] border-[#7ea0f0]"
-                      : "bg-[#14171d] border-white/25 hover:bg-[#1a1f28] hover:border-white/40 active:bg-[#222834]"
+                      ? "bg-[#ecf1fb] border-[#1b43a8]"
+                      : "bg-white border-[#848a94] hover:bg-[#f6f3ec]/60 hover:border-[#1b43a8] active:bg-[#ede9df]/70"
                   }`}
                 >
                   {/* Optical corner L-tick reticles */}
-                  <span aria-hidden="true" className="absolute top-4 left-4 w-5 h-5 border-t-2 border-l-2 border-[#f6f3ec]/40 group-hover:border-[#f6f3ec]/70 transition-colors" />
-                  <span aria-hidden="true" className="absolute top-4 right-4 w-5 h-5 border-t-2 border-r-2 border-[#f6f3ec]/40 group-hover:border-[#f6f3ec]/70 transition-colors" />
-                  <span aria-hidden="true" className="absolute bottom-4 left-4 w-5 h-5 border-b-2 border-l-2 border-[#f6f3ec]/40 group-hover:border-[#f6f3ec]/70 transition-colors" />
-                  <span aria-hidden="true" className="absolute bottom-4 right-4 w-5 h-5 border-b-2 border-r-2 border-[#f6f3ec]/40 group-hover:border-[#f6f3ec]/70 transition-colors" />
+                  <span aria-hidden="true" className="absolute top-4 left-4 w-5 h-5 border-t-2 border-l-2 border-[#14171d]/35 group-hover:border-[#1b43a8] transition-colors" />
+                  <span aria-hidden="true" className="absolute top-4 right-4 w-5 h-5 border-t-2 border-r-2 border-[#14171d]/35 group-hover:border-[#1b43a8] transition-colors" />
+                  <span aria-hidden="true" className="absolute bottom-4 left-4 w-5 h-5 border-b-2 border-l-2 border-[#14171d]/35 group-hover:border-[#1b43a8] transition-colors" />
+                  <span aria-hidden="true" className="absolute bottom-4 right-4 w-5 h-5 border-b-2 border-r-2 border-[#14171d]/35 group-hover:border-[#1b43a8] transition-colors" />
 
-                  <div className="w-12 h-12 rounded-md border border-white/20 bg-white/10 text-[#f6f3ec] flex items-center justify-center">
+                  <div className="w-12 h-12 rounded-md border border-[#dfdbd0] bg-[#f6f3ec] text-[#1b43a8] flex items-center justify-center">
                     <Upload className="w-5 h-5" strokeWidth={1.5} aria-hidden="true" />
                   </div>
 
                   <div className="space-y-1.5 max-w-sm">
-                    <p className="text-base sm:text-lg font-medium text-[#f6f3ec]">
+                    <p className="text-base sm:text-lg font-medium text-[#14171d]">
                       {isProcessing
                         ? "Reading photo..."
                         : isDragActive
                         ? "Drop your photo to upload"
                         : "Upload a photo"}
                     </p>
-                    <p className="text-xs sm:text-sm text-[#c7cdd8] leading-relaxed">
+                    <p className="text-xs sm:text-sm text-[#3d434e] leading-relaxed">
                       Or drag and drop JPEG, PNG, WebP, or HEIC. Processed locally in your browser.
                     </p>
                   </div>
 
-                  <div className="pt-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs font-mono text-[#c7cdd8] tabular-nums">
+                  <div className="pt-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs font-mono text-[#5c626e] tabular-nums">
                     <span>600×600 px</span>
                     <span>Head 50% to 69%</span>
                     <span>Max 240 KB</span>
